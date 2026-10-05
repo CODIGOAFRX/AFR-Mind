@@ -24,7 +24,8 @@ function ctx2(cv){const c=cv.getContext('2d'),d=DPR();c.setTransform(d,0,0,d,0,0
 const vis=new Set();
 const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target)}},{rootMargin:'120px'});
 const QS=(()=>{try{return new URLSearchParams(location.search)}catch(e){return new URLSearchParams()}})();
-const PRESET_KEY=QS.get('preset'),PRESET=(window.AFR_PRESETS||{})[PRESET_KEY]||null,EMBED=QS.has('embed');
+const PRESET_KEY=QS.get('preset')||window.AFR_DEFAULT_PRESET||null,PRESET=(window.AFR_PRESETS||{})[PRESET_KEY]||null,EMBED=QS.has('embed'),READONLY=!!PRESET;
+if(READONLY)document.documentElement.classList.add('readonly');
 if(EMBED)document.documentElement.classList.add('embed');
 const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 
@@ -240,7 +241,7 @@ document.addEventListener('keydown',e=>{if(active!=='brain'||/INPUT|TEXTAREA|SEL
 const ccss=i=>`rgb(${NC[B.col[i]].join(',')})`;
 function renderNotes(){
   const box=$('#bList');box.innerHTML='';const own=B.notes.filter(n=>!n.demo).length;
-  $('#bCount').textContent=own+(own===1?' nota':' notas')+(B.notes.length>own?` · ${B.notes.length-own} ejemplo`:'');
+  $('#bCount').textContent=READONLY?`${B.notes.length} recuerdos`:own+(own===1?' nota':' notas')+(B.notes.length>own?` · ${B.notes.length-own} ejemplo`:'');
   if(!B.notes.length){box.innerHTML='<div class="empty" style="padding:18px 22px">Aún no hay recuerdos. Escribe arriba lo que sabes: ideas de tus proyectos, cosas que estás aprendiendo, referencias que te gustan.</div>';return}
   const list=B.notes.map((n,k)=>[n,k]).reverse();
   for(const[n,k]of list){
@@ -248,7 +249,7 @@ function renderNotes(){
     let html='',last=0;for(const cpt of extract(n.text)){const i=B.idx.get(canon(cpt.key));html+=esc(n.text.slice(last,cpt.start));
       const seg=esc(n.text.slice(cpt.start,cpt.end));html+=i===undefined?seg:`<span class="cp" data-i="${i}" style="--cc:${ccss(i)}">${seg}</span>`;last=cpt.end}
     html+=esc(n.text.slice(last));
-    el.innerHTML=html+`<span class="meta">${n.demo?'ejemplo':new Date(n.t).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'})}</span><button class="del" aria-label="Borrar nota" title="Borrar nota">×</button>`;
+    el.innerHTML=html+`<span class="meta">${READONLY?(PRESET.tag||'CV'):n.demo?'ejemplo':new Date(n.t).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'})}</span><button class="del" aria-label="Borrar nota" title="Borrar nota">×</button>`;
     el.querySelectorAll('.cp').forEach(s=>s.onclick=()=>ask(+s.dataset.i));
     el.querySelector('.del').onclick=()=>{B.notes.splice(B.notes.indexOf(n),1);rebuild(false);if(!n.demo)save()};
     box.append(el);
@@ -263,7 +264,7 @@ function updateBrainHud(){
 }
 function renderAssoc(){
   const box=$('#bAssoc'),ex=$('#bExcerpts'),i=B.sel,ok=i>=0&&B.net&&i<B.vocab.length;
-  $('#bIgnore').hidden=!ok;
+  $('#bIgnore').hidden=!ok||READONLY;
   if(!ok){$('#bAskWord').textContent='';box.innerHTML='<div class="empty">Haz clic en un concepto del cerebro o escríbelo en «Pregunta a tu cerebro».</div>';ex.innerHTML='';return}
   $('#bAskWord').textContent=B.vocab[i].label;const V=B.vocab.length;
   const p=B.net.forward(i),top=[...p.keys()].filter(j=>j!==i).sort((a,b)=>p[b]-p[a]).slice(0,8),mx=p[top[0]]||1;
@@ -603,11 +604,11 @@ function guideFrame(dt){
 /* ================= boot ================= */
 if(PRESET){
   B.notes=PRESET.notes.map((text,k)=>({id:'p'+k,text,t:0,demo:true}));rebuild(true);
-  store.mode='none';setSave('modo demostración · lo que añadas no se guarda');
+  store.mode='none';
   $('#bDemoText').textContent=PRESET.banner||'Cerebro precargado.';$('#bClearDemo').hidden=true;
   if(PRESET.picks){const box=$('#bPicks');box.hidden=false;for(const name of PRESET.picks){const b=document.createElement('button');b.className='pick';b.textContent=name;
     b.onclick=()=>{const i=B.idx.get(canon(fold(name)));if(i!==undefined){ask(i);$$('.pick').forEach(x=>x.classList.toggle('on',x===b))}};box.append(b)}}
-  if(EMBED){const a=$('#bOpenFull');a.hidden=false;a.href=location.pathname+'?preset='+encodeURIComponent(PRESET_KEY)}
+  if(EMBED){const a=$('#bOpenFull');a.hidden=false;a.href=location.pathname+(PRESET_KEY===window.AFR_DEFAULT_PRESET?'':'?preset='+encodeURIComponent(PRESET_KEY))}
 }else{B.notes=DEMO.map((text,k)=>({id:'demo'+k,text,t:0,demo:true}));rebuild(true);initStore()}
 genData();renderLayers();resetNet();drawWall();
 const h0=(location.hash||'').slice(1);if(h0==='guia'&&!EMBED)setTab('guia');else updateStatus();

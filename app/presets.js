@@ -1,10 +1,12 @@
 /* AFR-MIND · cerebros precargados.
-   Se activan con ?preset=<clave>. En modo preset las notas son de solo lectura:
-   el visitante puede añadir las suyas para ver cómo encajan, pero no se guardan. */
+   AFR_DEFAULT_PRESET es el que se abre sin parámetros; otro se elige con ?preset=<clave>.
+   Un preset es de solo lectura: el visitante explora el cerebro, no puede añadir ni borrar notas. */
+window.AFR_DEFAULT_PRESET = 'cv';
 window.AFR_PRESETS = {
   cv: {
     label: 'Pedro Gómez · CV',
-    banner: 'Este es el cerebro de Pedro Gómez, entrenado con sus dos CV. Añade una nota y mira cómo encaja; no se guarda.',
+    banner: 'Este es mi cerebro: una red neuronal entrenada con mis dos CV. Pulsa una tecnología o busca un concepto y verás con qué lo relaciona y dónde lo he usado.',
+    tag: 'CV',
     focus: 'java',
     picks: ['Java', 'Python', 'Playwright', 'React', 'Cloudflare Workers', 'IA agéntica', 'PostgreSQL', 'Docker'],
     notes: [

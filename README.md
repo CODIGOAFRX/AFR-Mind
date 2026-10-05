@@ -4,7 +4,7 @@
 
 Escribes lo que sabes y cada palabra importante se convierte en una neurona-concepto. Una red pequeña, programada desde cero en JavaScript, aprende qué conceptos van juntos y los coloca en un espacio 3D. Después puedes preguntarle por un concepto, ver las conexiones que ha deducido sin que las escribieras y abrir sus 12 neuronas internas para entender qué representa cada una.
 
-En vivo: **[pedrogomez.dev/proyecto/afr-mind](https://pedrogomez.dev/proyecto/afr-mind/)** · con mi CV cargado: **[?preset=cv](https://pedrogomez.dev/proyecto/afr-mind/?preset=cv)**
+En vivo, entrenada con mi CV: **[pedrogomez.dev/proyecto/afr-mind](https://pedrogomez.dev/proyecto/afr-mind/)**
 
 ![AFR-MIND con el CV de Pedro Gómez cargado](docs/afr-mind.png)
 
@@ -38,7 +38,7 @@ Sin librerías de machine learning: todo el cálculo está escrito a mano en `ap
 
 ## Presets
 
-`app/presets.js` define cerebros precargados que se activan con `?preset=<clave>`. En modo preset las notas no se guardan.
+`app/presets.js` define cerebros precargados. `AFR_DEFAULT_PRESET` (mi CV) es el que se abre sin parámetros, en modo solo lectura: se explora, pero no se añaden ni borran notas. Sin preset, la app funciona como cerebro personal editable con guardado y exportación.
 `?embed` muestra solo el cerebro y sus lecturas, pensado para incrustarlo en un `iframe` (así aparece en mi portfolio).
 
 ## Desarrollo

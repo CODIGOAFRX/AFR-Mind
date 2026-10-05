@@ -143,6 +143,10 @@ html.embed .zoomctl{margin-left:auto}
 .pick:hover{color:var(--fg);border-color:var(--fg)}
 .pick.on{color:var(--red);border-color:var(--red)}
 #bOpenFull{text-decoration:none}
+/* readonly mode (preset): only Pedro's brain is shown, visitors cannot add or remove notes */
+html.readonly #bInputBlk,html.readonly #bFoot,html.readonly #bClearDemo,html.readonly .bn .del,html.readonly #bIgnore{display:none!important}
+html.readonly .bn{padding-right:22px}
+html.readonly .demo{border-left-color:var(--red);color:var(--fg-2)}
 /* embed mode (?embed): only the brain and its readouts, for iframes */
 html.embed header.nav,html.embed .col.left,html.embed #bRetrain,html.embed .hint,html.embed #bIgnore{display:none}
 html.embed #app{grid-template-rows:minmax(0,1fr)}
