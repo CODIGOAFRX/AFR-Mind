@@ -49,6 +49,7 @@ function updateStatus(){
 const HN=12,MAXV=320;
 const STOP=new Set(('a al algo alguna algunas alguno algunos ante antes aqui asi aun bajo bien cada casi como con contra cual cuales cuando de del desde donde dos durante el ella ellas ello ellos en entre era eran eres es esa esas ese eso esos esta estaba estan estar estas este esto estos fue fueron ha haber habia han has hasta hay hace hacen hacer hecho he la las le les lo los mas me mi mia mis mismo mucha muchas mucho muchos muy nada ni ninguna ninguno no nos nosotros nuestra nuestro o os otra otras otro otros para pero poco por porque pues puede pueden que quien quienes se sea sean segun ser si sido siempre sin sino sobre sola solo son soy su sus tal tambien tan tanto te tener tengo tiene tienen toda todas todo todos tras tu tus un una unas uno unos usa usan usar uso vez y ya yo cosa cosas forma parte manera cuanto mientras luego entonces aunque ademas permite permiten igual represente representa representan parece parecen parecido combina combinan revela revelan entiende entienden genera generan conecta conectan sirve sirven nace nacen dan da detectan detecta preocupa abre abren aprende aprenden importan importa apagar varios varias simples nadie intenta ocurre hacia dia gran grandes real reales fuera primer importante nivel ejemplos temas personas interes aplicada aplicados servicio hablado escrito cree programe movia reescribia pulir dejar quitar explico trato sustituyo lee explica conozco aporta busco divididos vigilada varias veces segundo propias mantengo orientado controla funciona despliega propia disponible mejor buscar busca abrir partir ajustando minimizan minimiza buena bueno buenas buenos muestra muestran the and of to in is it for on with this that are be as was or an by from at').split(' '));
 const fold=w=>w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const PICKS=new Set(((PRESET&&PRESET.picks)||[]).map(fold));
 function extract(text){
   const out=[],re=/["“«]([^"”»\n]{2,40})["”»]|([\p{L}\p{N}][\p{L}\p{N}'’-]*)/gu;let m;
   while((m=re.exec(text))){const q=!!m[1],raw=(m[1]||m[2]).trim(),key=fold(raw);
@@ -164,7 +165,7 @@ function ask(i,quiet){
   const p=B.net.forward(i),top=[...p.keys()].filter(j=>j!==i).sort((a,b)=>p[b]-p[a]).slice(0,8),mx=p[top[0]]||1;
   for(const j of top)B.pulses.push({i,j,t:0,sp:.0013+Math.random()*.0006,str:.35+.8*p[j]/mx,chain:false,assoc:true});
   renderAssoc();
-  if(!quiet){$$('.bn.flash').forEach(e=>e.classList.remove('flash'));let first=null;$$('.bn').forEach(el=>{if(el._idx&&el._idx.includes(i)){el.classList.add('flash');first=first||el}});if(first)first.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}
+  if(!quiet){$$('.bn.flash').forEach(e=>e.classList.remove('flash'));let first=null;$$('.bn').forEach(el=>{if(el._idx&&el._idx.includes(i)){el.classList.add('flash');first=first||el}});if(first&&window.innerWidth>860)first.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}
 }
 const brainCv=$('#brain');ro.observe(brainCv);
 function drawBrain(dt){
@@ -172,6 +173,7 @@ function drawBrain(dt){
   const V=B.vocab.length,hT=$('.hud.top').offsetHeight||0,hB=$('.hud.bot').offsetHeight||0,aTop=Math.min(hT,h*.45),aBot=Math.max(aTop+120,h-hB),cx=w/2,cy=(aTop+aBot)/2;
   if(!V){c.textAlign='center';c.font=`400 26px ${SERIF}`;c.fillStyle=rgba(C.fg,.9);c.fillText('Tu cerebro está vacío.',cx,cy-6);c.font=`400 13px ${SANS}`;c.fillStyle=rgba(C['fg-3'],1);c.fillText('Escribe tu primer recuerdo a la izquierda y nacerán las primeras neuronas.',cx,cy+20);return}
   if(!B.drag){B.yaw+=B.vyaw*dt+(RM?0:dt*.00005);B.vyaw*=.94}
+  const CLIP=w<640;if(CLIP){c.save();c.beginPath();c.rect(0,aTop-6,w,aBot-aTop+12);c.clip()}
   B.cx=cx;B.cy=cy;{const ez=Math.min(1,dt*.016);B.zoom+=(B.zt-B.zoom)*ez;B.panX+=(B.ptx-B.panX)*ez;B.panY+=(B.pty-B.panY)*ez}
   const ZR=Math.pow(B.zoom,.45),ZF=Math.min(1.35,Math.pow(B.zoom,.22));
   const cY=Math.cos(B.yaw),sY=Math.sin(B.yaw),cP=Math.cos(B.pitch),sP=Math.sin(B.pitch),p=B.pos;
@@ -199,13 +201,27 @@ function drawBrain(dt){
     if(boost>.3){c.globalAlpha=Math.min(1,(boost-.3)*.6)*a;const g3=r*(1.8+boost*1.6);c.drawImage(SPRW,B.px[i]-g3,B.py[i]-g3,g3*2,g3*2)}
     c.globalAlpha=1}
   c.globalCompositeOperation='source-over';
+  const lbl=[];
   for(const i of ord){const pp=B.pp[i],a=da(i),f=B.vocab[i].freq,col=NC[B.col[i]],r=(1.8+Math.sqrt(f)*1.35)*pp*ZR,dim=foc>=0&&B.emb[i*HN+foc]<.3?.25:1;
     c.fillStyle=rgba(col,a*dim);c.beginPath();c.arc(B.px[i],B.py[i],r,0,7);c.fill();
     if(act[i]>.35){c.fillStyle=rgba(C.fg,Math.min(1,act[i]-.35)*a);c.beginPath();c.arc(B.px[i],B.py[i],r*.5,0,7);c.fill()}
     if(i===B.sel){c.strokeStyle=rgba(C.red,1);c.lineWidth=1.4;c.beginPath();c.arc(B.px[i],B.py[i],r+5,0,7);c.stroke()}
-    const show=V<=70||B.zoom>1.7||f>=2||i===B.hover||i===B.sel||act[i]>.35||(foc>=0&&B.emb[i*HN+foc]>.5);
-    if(show){const big=i===B.sel||i===B.hover;c.font=`${big?'700':'400'} ${Math.round((big?13:11)*Math.min(1.12,pp)*ZF)}px ${SANS}`;c.textAlign='left';
-      c.fillStyle=big?rgba(C.fg,1):rgba([205,205,201],Math.min(1,(.45+act[i]*.55+(f>=3?.15:0))*a*dim));c.fillText(B.vocab[i].label,B.px[i]+r+6,B.py[i]+4)}}
+    lbl.push({i,r,a,dim,f,pp})}
+  /* labels: priority + collision avoidance, so names never pile up (few on phones, more as you zoom) */
+  const small=w<640,budget=Math.round((small?6:28)*Math.pow(B.zoom,small?1.6:1.3)),prev=B.lblPrev||new Set(),now=new Set(),boxes=[];
+  for(const L of lbl){const i=L.i,fv=foc>=0?B.emb[i*HN+foc]:0;
+    L.p=(i===B.sel?1e6:0)+(i===B.hover?1e6:0)+(PICKS.has(B.vocab[i].key)?6:0)+Math.sqrt(L.f)*2.2+act[i]*4+(fv>.5?5:0)+(prev.has(i)?1.5:0)-B.pz[i]*1.2}
+  lbl.sort((x,y)=>y.p-x.p);c.textAlign='left';let shown=0;
+  for(const L of lbl){const i=L.i,big=i===B.sel||i===B.hover;if(!big&&shown>=budget)break;
+    const fs=Math.round((big?13:11)*Math.min(1.12,L.pp)*ZF);c.font=`${big?'700':'400'} ${fs}px ${SANS}`;
+    const x=B.px[i]+L.r+6,y=B.py[i]+4,tw=c.measureText(B.vocab[i].label).width,bx=[x-L.r*2-8,y-fs,x+tw+4,y+5];
+    if(!big&&(x>w-20||y<aTop+6||y>aBot-4))continue;
+    if(!big&&boxes.some(o=>bx[0]<o[2]&&bx[2]>o[0]&&bx[1]<o[3]&&bx[3]>o[1]))continue;
+    boxes.push(bx);now.add(i);shown++;
+    if(big){c.fillStyle='rgba(10,10,10,.75)';c.fillRect(x-3,y-fs+1,tw+6,fs+4)}
+    c.fillStyle=big?rgba(C.fg,1):rgba([205,205,201],Math.min(1,(.55+act[i]*.45+(L.f>=3?.15:0))*L.a*L.dim));c.fillText(B.vocab[i].label,x,y)}
+  B.lblPrev=now;
+  if(CLIP)c.restore();
 }
 function nearest(mx,my){let best=-1,bd=18*18;if(!B.px)return-1;for(let i=0;i<B.vocab.length;i++){const dx=B.px[i]-mx,dy=B.py[i]-my,d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}}return best}
 function zoomAt(sx,sy,k){const z0=B.zt,z1=clamp(z0*k,.5,8);if(Math.abs(z1-z0)<1e-4)return;B.ptx=sx-B.cx-(sx-B.cx-B.ptx)*z1/z0;B.pty=sy-B.cy-(sy-B.cy-B.pty)*z1/z0;B.zt=z1;zoomLabel()}
