@@ -251,17 +251,24 @@ input[type=range]:active::-webkit-slider-thumb{background:var(--red)}
   .col,.col.left{overflow:visible}
   .col.left,.col.right{border:0;border-bottom:1px solid var(--line)}
   .notes{max-height:440px;overflow:auto}
-  .b-stage{height:72vh;min-height:460px;border-bottom:1px solid var(--line);order:-1}
+  .b-stage{height:100vh;height:100svh;min-height:480px;border-bottom:1px solid var(--line);order:-1}
+  .b-stage::before{height:84px}
+  .b-stage::after{height:56px}
   .col.right{order:0}
   .col.left{order:1}
-  .hint{display:none}
-  .qwrap{justify-items:start;width:100%}
-  .picks{justify-content:flex-start;max-width:100%}
-  .search input{width:100%}
+  .hint,#bPicks,.picks,#bRetrain,.zoomctl{display:none!important}
+  .hud{padding:14px 16px;gap:12px}
+  .hud.top{flex-wrap:nowrap;align-items:flex-end}
+  .count{gap:4px;flex:none}
+  .count .lbl{font-size:9.5px}
+  .count .n{font-size:21px}
+  .count .n span{font-size:14px;margin:0 4px}
+  .qwrap{flex:1;min-width:0;justify-items:stretch}
+  .search,.search input{width:100%}
+  .search input{font-size:13px;padding:9px 14px}
+  .hud.bot{padding-block:10px}
   html.embed #tab-brain.on{display:flex}
-  .pick:nth-child(n+5){display:none}
   html.embed .b-stage{height:600px}
-  .count .n{font-size:24px}
   .p1,.p2,.p3{grid-template-columns:1fr}
   .net-wrap{border-right:0;border-bottom:1px solid var(--line);min-height:340px}
   #tab-guia{overflow:visible}

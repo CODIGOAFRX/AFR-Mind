@@ -167,6 +167,13 @@ function ask(i,quiet){
   renderAssoc();
   if(!quiet){$$('.bn.flash').forEach(e=>e.classList.remove('flash'));let first=null;$$('.bn').forEach(el=>{if(el._idx&&el._idx.includes(i)){el.classList.add('flash');first=first||el}});if(first&&window.innerWidth>860)first.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}
 }
+/* En móvil, al tocar un concepto, baja lo justo para que se vean sus asociaciones sin perder el cerebro. */
+function peekAssoc(){
+  if(EMBED||window.innerWidth>860)return;
+  const box=$('.col.right');if(!box)return;
+  const dy=box.getBoundingClientRect().top-window.innerHeight*.58;
+  if(dy>8)window.scrollBy({top:dy,behavior:RM?'auto':'smooth'});
+}
 const brainCv=$('#brain');ro.observe(brainCv);
 function drawBrain(dt){
   const {w,h}=sz(brainCv);if(!w)return;const c=ctx2(brainCv);c.clearRect(0,0,w,h);
@@ -177,11 +184,13 @@ function drawBrain(dt){
   B.cx=cx;B.cy=cy;{const ez=Math.min(1,dt*.016);B.zoom+=(B.zt-B.zoom)*ez;B.panX+=(B.ptx-B.panX)*ez;B.panY+=(B.pty-B.panY)*ez}
   const ZR=Math.pow(B.zoom,.45),ZF=Math.min(1.35,Math.pow(B.zoom,.22));
   const cY=Math.cos(B.yaw),sY=Math.sin(B.yaw),cP=Math.cos(B.pitch),sP=Math.sin(B.pitch),p=B.pos;
-  let rms=0;for(let k=0;k<V*3;k++)rms+=p[k]*p[k];rms=Math.sqrt(rms/V)||1;B.fitR+=(rms-B.fitR)*.06;
-  const fr=Math.max(.15,B.fitR)*1.75,scale=Math.min(w*.92,aBot-aTop)*.5/fr,F=3.4;
+  let rms=0,mx=0,my=0,mz=0;for(let i=0;i<V;i++){mx+=p[i*3];my+=p[i*3+1];mz+=p[i*3+2]}mx/=V;my/=V;mz/=V;
+  for(let i=0;i<V;i++){const a=p[i*3]-mx,b=p[i*3+1]-my,d=p[i*3+2]-mz;rms+=a*a+b*b+d*d}rms=Math.sqrt(rms/V)||1;B.fitR+=(rms-B.fitR)*.06;
+  /* En pantallas estrechas y altas (móvil) el cerebro llena el ancho y se estira un poco en vertical. */
+  const tall=w<640&&(aBot-aTop)>w*1.15,fr=Math.max(.15,B.fitR)*(tall?1.3:1.75),scale=Math.min(w*.92,aBot-aTop)*.5/fr,F=3.4,YS=tall?Math.min(1.45,(aBot-aTop)/w*.95):1;
   if(!B.px||B.px.length!==V){B.px=new Float32Array(V);B.py=new Float32Array(V);B.pz=new Float32Array(V);B.pp=new Float32Array(V)}
-  for(let i=0;i<V;i++){const x=p[i*3],y=p[i*3+1],z=p[i*3+2],x1=x*cY-z*sY,z1=x*sY+z*cY,y1=y*cP-z1*sP,z2=y*sP+z1*cP,zn=z2/fr,pp=F/(F+zn*1.4);
-    B.px[i]=cx+B.panX+x1*scale*pp*B.zoom;B.py[i]=cy+B.panY-y1*scale*pp*B.zoom;B.pz[i]=zn;B.pp[i]=pp}
+  for(let i=0;i<V;i++){const x=p[i*3]-mx,y=p[i*3+1]-my,z=p[i*3+2]-mz,x1=x*cY-z*sY,z1=x*sY+z*cY,y1=y*cP-z1*sP,z2=y*sP+z1*cP,zn=z2/fr,pp=F/(F+zn*1.4);
+    B.px[i]=cx+B.panX+x1*scale*pp*B.zoom;B.py[i]=cy+B.panY-y1*scale*pp*B.zoom*YS;B.pz[i]=zn;B.pp[i]=pp}
   const da=i=>clamp(.75-B.pz[i]*.38,.22,1),act=B.act,foc=B.focusN,hl=B.hover>=0?B.hover:B.sel;
   for(let i=0;i<V;i++)act[i]*=Math.pow(.9965,dt);
   for(const[i,j,s]of B.edges){let al=(s-.4)*1.1*Math.min(da(i),da(j))+(act[i]+act[j])*.14;
@@ -241,7 +250,7 @@ brainCv.addEventListener('pointermove',e=>{const[lx,ly]=local(e);
     B.drag.x=e.clientX;B.drag.y=e.clientY;B.drag.t=now}
   else{B.hover=nearest(lx,ly);brainCv.style.cursor=B.hover>=0?'pointer':''}});
 brainCv.addEventListener('pointerup',e=>{B.ptrs.delete(e.pointerId);if(B.ptrs.size<2)B.pinch=null;const d=B.drag;B.drag=null;brainCv.classList.remove('dragging');if(!d)return;
-  if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<5){const[lx,ly]=local(e),i=nearest(lx,ly);if(i>=0)ask(i);else{B.sel=-1;renderAssoc()}}});
+  if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<(e.pointerType==='touch'?10:5)){const[lx,ly]=local(e),i=nearest(lx,ly);if(i>=0){ask(i);peekAssoc()}else{B.sel=-1;renderAssoc()}}});
 brainCv.addEventListener('pointercancel',e=>{B.ptrs.delete(e.pointerId);B.pinch=null;B.drag=null;brainCv.classList.remove('dragging')});
 brainCv.addEventListener('pointerleave',()=>{B.hover=-1;if(EMBED)B.armed=false});
 brainCv.addEventListener('wheel',e=>{
@@ -325,7 +334,7 @@ $('#bAdd').onclick=addNote;
 $('#bInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();addNote()}});
 $('#bQuery').addEventListener('change',e=>{const q=fold(e.target.value.trim());if(!q)return;let i=B.idx.get(canon(q));
   if(i===undefined)i=B.vocab.findIndex(v=>v.key.startsWith(q)||fold(v.label).includes(q));
-  if(i>=0){ask(i);e.target.value=''}else toast('Ese concepto aún no está en tu cerebro')});
+  if(i>=0){ask(i);e.target.value='';if(window.innerWidth<=860)e.target.blur();peekAssoc()}else toast('Ese concepto aún no está en tu cerebro')});
 $('#bQuery').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.dispatchEvent(new Event('change'))});
 $('#bClearDemo').onclick=()=>{B.notes=B.notes.filter(n=>!n.demo);B.sel=-1;B.autoAsked=false;rebuild(true);toast(B.notes.length?'Ejemplo quitado: ahora es solo tu cerebro':'Lienzo en blanco: escribe tu primer recuerdo')};
 function syncIgnoreBtn(){const b=$('#bUnignore');b.hidden=!B.ignore.size;b.textContent=`Ignoradas: ${B.ignore.size} · restaurar`}
