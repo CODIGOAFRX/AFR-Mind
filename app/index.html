@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AFR-MIND</title>
+<meta name="description" content="AFR-MIND: una red neuronal propia que aprende de tus notas y muestra cómo se conectan tus conocimientos, con herramientas de interpretabilidad.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="nav">
+    <div class="logo"><i></i>AFR-MIND<small>/ tu red neuronal</small></div>
+    <nav class="links" role="tablist">
+      <button role="tab" data-tab="brain" class="on" id="t-brain">Mi cerebro</button>
+      <button role="tab" data-tab="guia" id="t-guia">Cómo funciona</button>
+      <a class="navlink" href="https://github.com/CODIGOAFRX/AFR-MIND" target="_blank" rel="noopener noreferrer">Código ↗</a>
+    </nav>
+    <div class="status live" id="status"><i></i><span id="statusTxt">consolidando</span></div>
+  </header>
+
+  <main>
+    <!-- ================= MI CEREBRO ================= -->
+    <section class="tab on" id="tab-brain" role="tabpanel">
+      <aside class="col left">
+        <div class="blk">
+          <div class="blk-head"><span class="lbl"><b>01</b> / Recuerdos</span><span class="val" id="bCount">0 notas</span></div>
+          <textarea id="bInput" rows="4" aria-label="Nueva nota" placeholder="Escribe algo que sepas o que te interese. Ej.: la tipografía serif da un tono editorial al diseño"></textarea>
+          <div class="row"><button class="btn red" id="bAdd">Guardar en mi cerebro</button><span class="kbd">Ctrl + Enter</span></div>
+          <p class="note">Cada nota es un recuerdo. Sus palabras importantes se convierten en conceptos. Para uno de varias palabras usa comillas: "red neuronal".</p>
+        </div>
+        <div class="blk" id="bDemoWrap" hidden><div class="demo"><span id="bDemoText">Cerebro de ejemplo. Tus notas se guardan; las de ejemplo no.</span><button class="btn sm" id="bClearDemo">Quitar</button></div></div>
+        <div class="notes" id="bList"></div>
+        <div class="foot">
+          <span class="save" id="bSave">conectando…</span>
+          <div class="row"><button class="btn sm" id="bExport">Exportar</button><label class="btn sm" for="bImport">Importar</label><button class="btn sm" id="bUnignore" hidden></button></div>
+          <input type="file" id="bImport" accept=".json,application/json" hidden>
+        </div>
+      </aside>
+
+      <div class="b-stage">
+        <canvas id="brain" aria-label="Tu cerebro: conceptos y conexiones aprendidas"></canvas>
+        <div class="hud top">
+          <div class="count"><span class="lbl">Neuronas · sinapsis</span><span class="n" id="bStats">0<span>/</span>0</span></div>
+          <div class="qwrap"><div class="search"><input id="bQuery" list="bVocab" placeholder="Pregunta a tu cerebro…" autocomplete="off" aria-label="Buscar un concepto"><datalist id="bVocab"></datalist></div><div class="picks" id="bPicks" hidden></div></div>
+        </div>
+        <div class="hud bot">
+          <div class="state busy" id="bState"><i></i><span id="bStateTxt">consolidando memoria</span></div>
+          <button class="btn sm" id="bRetrain" title="Borra lo aprendido y mira cómo se vuelve a organizar">Reaprender desde cero</button>
+          <a class="btn sm" id="bOpenFull" hidden target="_top">Abrir AFR-MIND completo ↗</a>
+          <span class="hint">Arrastra para girar · clic en un concepto para activarlo</span>
+        </div>
+      </div>
+
+      <aside class="col right">
+        <div class="blk">
+          <div class="blk-head"><span class="lbl"><b>02</b> / Lo que asocia</span><button class="btn sm" id="bIgnore" hidden title="Deja de tratar esta palabra como concepto">Ignorar palabra</button></div>
+          <span class="ask-word" id="bAskWord"></span>
+          <div id="bAssoc" class="assoc"></div>
+          <div id="bExcerpts" class="excerpts"></div>
+        </div>
+        <div class="blk">
+          <span class="lbl"><b>03</b> / Conexiones ocultas</span>
+          <p class="note">Conceptos que la red ha relacionado aunque nunca los escribiste en la misma nota.</p>
+          <div id="bHidden" class="assoc"></div>
+        </div>
+        <div class="blk">
+          <div class="blk-head"><span class="lbl"><b>04</b> / Neuronas internas</span><button class="btn sm" id="bNeuronClear" hidden>Quitar foco</button></div>
+          <p class="note">Cada concepto se guarda como una mezcla de 12 neuronas ocultas, una por color. Aquí ves qué enciende a cada una. Si una junta temas sin relación, eso es superposición.</p>
+          <div id="bNeurons"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ================= CÓMO FUNCIONA ================= -->
+    <section class="tab" id="tab-guia" role="tabpanel">
+      <div class="g">
+        <header class="g-hero">
+          <span class="lbl">Manual / Redes neuronales</span>
+          <h1 class="display">Miles de números que se ajustan <em>solos</em>.</h1>
+          <p class="lead">Una red neuronal no se programa regla a regla. Ve ejemplos, mide cuánto se equivoca y corrige cada uno de sus números un poquito. Repite eso miles de veces y acaba acertando, aunque nadie sepa exactamente por qué. Aquí la desmontas pieza a pieza con tres plugins que puedes tocar.</p>
+          <nav class="toc" aria-label="Secciones"><a href="#s1">01 La neurona</a><a href="#s2">02 Capas</a><a href="#s3">03 Aprender</a><a href="#s4">04 Caja negra</a><a href="#s5">05 Interpretabilidad</a><a href="#s6">06 Tu cerebro</a></nav>
+        </header>
+
+        <section class="g-sec" id="s1">
+          <div class="g-text">
+            <span class="lbl">01 / La neurona</span>
+            <h2 class="h2">Multiplica, suma y decide.</h2>
+            <p>Una neurona recibe números. Multiplica cada uno por su <strong>peso</strong>, que es cuánto le importa esa entrada. Lo suma todo, añade un <strong>sesgo</strong> y pasa el resultado por una <strong>activación</strong>: si la suma es alta, se enciende; si es baja, se apaga.</p>
+            <p>Sola, una neurona solo sabe trazar una línea recta. A un lado se enciende y al otro no. Los pesos giran la línea; el sesgo la desplaza.</p>
+          </div>
+          <div class="plug">
+            <div class="plug-head"><span class="plug-name"><span>01</span>Una neurona</span><span class="mono" style="font-size:12px;color:var(--fg-3)">blanco = encendida · rojo = apagada</span></div>
+            <div class="p1">
+              <canvas id="gnMap" aria-label="Salida de una neurona sobre el plano"></canvas>
+              <div class="ctrls">
+                <div class="sl"><div class="t"><span>Peso de x (horizontal)</span><b id="gw1v">1.20</b></div><input type="range" id="gw1" min="-4" max="4" step="0.05" value="1.2"></div>
+                <div class="sl"><div class="t"><span>Peso de y (vertical)</span><b id="gw2v">-0.80</b></div><input type="range" id="gw2" min="-4" max="4" step="0.05" value="-0.8"></div>
+                <div class="sl"><div class="t"><span>Sesgo</span><b id="gbv">0.00</b></div><input type="range" id="gb" min="-3" max="3" step="0.05" value="0"></div>
+                <div class="formula" id="gFormula"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="g-sec" id="s2">
+          <div class="g-text">
+            <span class="lbl">02 / Capas</span>
+            <h2 class="h2">Neuronas que escuchan a otras neuronas.</h2>
+            <p>Si juntas neuronas tienes una <strong>capa</strong>, y si encadenas capas tienes una red. La primera capa traza rectas. La siguiente combina esas rectas en curvas, y la siguiente combina curvas en formas.</p>
+            <p>Cada casilla del plugin es una neurona y muestra lo que ve. Prueba a quitar todas las capas ocultas: la red ya no puede rodear el círculo. Luego prueba la espiral con tres capas.</p>
+          </div>
+          <div class="plug">
+            <div class="plug-head"><span class="plug-name"><span>02</span>Entrena una red</span>
+              <div class="seg" id="dsSeg"><button data-ds="circle" class="on">Círculo</button><button data-ds="xor">XOR</button><button data-ds="spiral">Espiral</button><button data-ds="gauss">Nubes</button></div></div>
+            <div class="p2">
+              <div class="net-wrap"><canvas id="ptNet" aria-label="Grafo de la red"></canvas></div>
+              <div class="side">
+                <span class="lbl">Lo que la red cree</span>
+                <div style="position:relative"><canvas id="ptOut" aria-label="Mapa de decisión"></canvas><div class="maptip" id="mapTip" hidden></div></div>
+                <div class="stats"><div><span class="lbl">Época</span><b id="stEp">0</b></div><div><span class="lbl">Error</span><b id="stLoss">–</b></div><div><span class="lbl">Acierto</span><b id="stAcc">–</b></div></div>
+                <canvas id="ptLoss" aria-label="Curva de error"></canvas>
+              </div>
+            </div>
+            <div class="plug-foot">
+              <button class="icon play" id="btnPlay" aria-label="Entrenar">
+                <svg id="icPause" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" style="display:none"><rect x="2" y="1.5" width="2.6" height="9"/><rect x="7.4" y="1.5" width="2.6" height="9"/></svg>
+                <svg id="icPlay" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9l7-4.5z"/></svg>
+              </button>
+              <button class="icon" id="btnReset" aria-label="Reiniciar pesos al azar" title="Reiniciar pesos al azar">
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 7a4.5 4.5 0 1 0 1.4-3.3"/><path d="M2.5 1.8v2.4h2.4"/></svg>
+              </button>
+              <span class="lbl">Capas ocultas</span>
+              <div class="lyrs" id="lyrs"></div>
+              <div class="seg" id="actSeg" style="margin-left:auto"><button data-act="tanh" class="on">tanh</button><button data-act="relu">ReLU</button></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="g-sec" id="s3">
+          <div class="g-text">
+            <span class="lbl">03 / Aprender</span>
+            <h2 class="h2">Bajar una montaña con niebla.</h2>
+            <p>Al principio los pesos son aleatorios y la red falla. Se mide el <strong>error</strong> y un algoritmo, <strong>backpropagation</strong>, calcula para cada peso hacia dónde moverlo para que el error baje un poco.</p>
+            <p>Es como bajar una montaña con niebla: no ves el valle, pero notas hacia dónde baja el suelo y das un paso. El tamaño del paso es el <strong>learning rate</strong>. Si es muy grande saltas de lado a lado; si es muy pequeño no llegas nunca.</p>
+            <button class="text-link" id="goLearn">Ver aprender desde cero en el plugin 02</button>
+          </div>
+          <div class="plug">
+            <div class="plug-head"><span class="plug-name">Descenso del gradiente</span><span class="mono" style="font-size:12px;color:var(--fg-3)">el error baja paso a paso</span></div>
+            <canvas id="gdCanvas" aria-label="Animación de descenso del gradiente"></canvas>
+          </div>
+        </section>
+
+        <section class="g-sec" id="s4">
+          <div class="g-text">
+            <span class="lbl">04 / La caja negra</span>
+            <h2 class="h2">Funciona, pero nadie sabe por qué.</h2>
+            <p>Esto es la red del plugin 02 tal cual: una lista de números. Ningún humano los eligió y ninguno lleva etiqueta. Un modelo grande tiene miles de millones.</p>
+            <p>Que funcione no explica cómo funciona. Por eso se habla de <strong>caja negra</strong>.</p>
+          </div>
+          <div class="plug">
+            <div class="plug-head"><span class="plug-name">Pesos en vivo</span><span class="mono" id="wallCount" style="font-size:12px;color:var(--fg-3)"></span></div>
+            <div class="wall" id="wall"></div>
+          </div>
+        </section>
+
+        <section class="g-sec" id="s5">
+          <div class="g-text">
+            <span class="lbl">05 / Interpretabilidad mecanicista</span>
+            <h2 class="h2">Abrir la caja y diseccionar.</h2>
+            <p>La interpretabilidad mecanicista intenta entender qué hace cada pieza: qué detecta cada neurona, qué grupos trabajan juntos (<strong>circuitos</strong>) y qué se rompe si apagas una (<strong>ablación</strong>).</p>
+            <p>Haz clic en una neurona de la misma red. Verás qué detecta y podrás apagarla. El escáner las apaga una a una y marca en rojo cuánto empeora la red sin cada una. Así encuentras las imprescindibles y las que sobran.</p>
+          </div>
+          <div class="plug">
+            <div class="plug-head"><span class="plug-name"><span>03</span>Disecciona la red</span><button class="btn sm" id="btnScan">Escáner de ablación</button></div>
+            <div class="p3">
+              <div class="net-wrap"><canvas id="pdNet" aria-label="Red para diseccionar"></canvas></div>
+              <div class="insp" id="insp"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="g-sec wide" id="s6">
+          <div class="g-text" style="position:static">
+            <span class="lbl">06 / Tu cerebro</span>
+            <h2 class="h2" style="max-width:18ch">Ahora aplícalo a lo que sabes.</h2>
+            <p>En «Mi cerebro» cada nota que escribes entrena una red pequeña. La red aprende qué conceptos van juntos, los guarda como mezclas de 12 neuronas y encuentra relaciones que tú no escribiste. Es la misma idea que has visto aquí, aplicada a tus conocimientos.</p>
+            <div class="cta"><button class="btn red" id="goBrain">Abrir mi cerebro</button></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="presets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
