@@ -93,7 +93,7 @@ const SPR=NC.map(c=>{const s=document.createElement('canvas');s.width=s.height=6
 const SPRW=(()=>{const s=document.createElement('canvas');s.width=s.height=64;const g=s.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,.8)');gr.addColorStop(.22,'rgba(255,255,255,.18)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return s})();
 
 const B={ignore:new Set(),notes:[],vocab:[],idx:new Map(),alias:new Map(),noteIdx:[],pairs:new Int32Array(0),co:new Set(),net:null,pos:null,vel:null,emb:null,sim:null,adj:[],edges:[],col:null,act:null,pulses:[],
-  ep:0,hist:[],cursor:0,order:null,epLoss:0,epN:0,done:false,sel:-1,focusN:-1,hover:-1,yaw:.6,pitch:.28,vyaw:0,drag:null,px:null,py:null,pz:null,pp:null,fitR:1,fireT:0,frame:0,autoAsked:false};
+  ep:0,hist:[],cursor:0,order:null,epLoss:0,epN:0,done:false,sel:-1,focusN:-1,hover:-1,yaw:.6,pitch:.28,vyaw:0,drag:null,px:null,py:null,pz:null,pp:null,fitR:1,fireT:0,frame:0,autoAsked:false,zoom:1,zt:1,panX:0,panY:0,ptx:0,pty:0,cx:0,cy:0,armed:false,ptrs:new Map(),pinch:null};
 let uidN=0;const nid=()=>Date.now().toString(36)+(uidN++).toString(36);
 const canon=k=>B.alias.get(k)||k;
 
@@ -171,12 +171,14 @@ function drawBrain(dt){
   const V=B.vocab.length,hT=$('.hud.top').offsetHeight||0,hB=$('.hud.bot').offsetHeight||0,aTop=Math.min(hT,h*.45),aBot=Math.max(aTop+120,h-hB),cx=w/2,cy=(aTop+aBot)/2;
   if(!V){c.textAlign='center';c.font=`400 26px ${SERIF}`;c.fillStyle=rgba(C.fg,.9);c.fillText('Tu cerebro está vacío.',cx,cy-6);c.font=`400 13px ${SANS}`;c.fillStyle=rgba(C['fg-3'],1);c.fillText('Escribe tu primer recuerdo a la izquierda y nacerán las primeras neuronas.',cx,cy+20);return}
   if(!B.drag){B.yaw+=B.vyaw*dt+(RM?0:dt*.00005);B.vyaw*=.94}
+  B.cx=cx;B.cy=cy;{const ez=Math.min(1,dt*.016);B.zoom+=(B.zt-B.zoom)*ez;B.panX+=(B.ptx-B.panX)*ez;B.panY+=(B.pty-B.panY)*ez}
+  const ZR=Math.pow(B.zoom,.45),ZF=Math.min(1.35,Math.pow(B.zoom,.22));
   const cY=Math.cos(B.yaw),sY=Math.sin(B.yaw),cP=Math.cos(B.pitch),sP=Math.sin(B.pitch),p=B.pos;
   let rms=0;for(let k=0;k<V*3;k++)rms+=p[k]*p[k];rms=Math.sqrt(rms/V)||1;B.fitR+=(rms-B.fitR)*.06;
   const fr=Math.max(.15,B.fitR)*1.75,scale=Math.min(w*.92,aBot-aTop)*.5/fr,F=3.4;
   if(!B.px||B.px.length!==V){B.px=new Float32Array(V);B.py=new Float32Array(V);B.pz=new Float32Array(V);B.pp=new Float32Array(V)}
   for(let i=0;i<V;i++){const x=p[i*3],y=p[i*3+1],z=p[i*3+2],x1=x*cY-z*sY,z1=x*sY+z*cY,y1=y*cP-z1*sP,z2=y*sP+z1*cP,zn=z2/fr,pp=F/(F+zn*1.4);
-    B.px[i]=cx+x1*scale*pp;B.py[i]=cy-y1*scale*pp;B.pz[i]=zn;B.pp[i]=pp}
+    B.px[i]=cx+B.panX+x1*scale*pp*B.zoom;B.py[i]=cy+B.panY-y1*scale*pp*B.zoom;B.pz[i]=zn;B.pp[i]=pp}
   const da=i=>clamp(.75-B.pz[i]*.38,.22,1),act=B.act,foc=B.focusN,hl=B.hover>=0?B.hover:B.sel;
   for(let i=0;i<V;i++)act[i]*=Math.pow(.9965,dt);
   for(const[i,j,s]of B.edges){let al=(s-.4)*1.1*Math.min(da(i),da(j))+(act[i]+act[j])*.14;
@@ -191,27 +193,49 @@ function drawBrain(dt){
     c.fillStyle=rgba(col,.95);c.beginPath();c.arc(x,y,1.1+u.str*.8,0,7);c.fill()}
   const ord=[...Array(V).keys()].sort((a,b)=>B.pz[b]-B.pz[a]);
   for(const i of ord){const pp=B.pp[i],a=da(i),f=B.vocab[i].freq;let boost=act[i];if(foc>=0){const fv=B.emb[i*HN+foc];boost+=fv>0?fv*.9:0}
-    const dim=foc>=0&&B.emb[i*HN+foc]<.3?.25:1,r=(1.8+Math.sqrt(f)*1.35)*pp,g=r*(3+boost*3);
+    const dim=foc>=0&&B.emb[i*HN+foc]<.3?.25:1,r=(1.8+Math.sqrt(f)*1.35)*pp*ZR,g=r*(3+boost*3);
     c.globalAlpha=Math.min(1,(.4+boost*.6)*a*dim);c.drawImage(SPR[B.col[i]],B.px[i]-g,B.py[i]-g,g*2,g*2);
     if(boost>.3){c.globalAlpha=Math.min(1,(boost-.3)*.6)*a;const g3=r*(1.8+boost*1.6);c.drawImage(SPRW,B.px[i]-g3,B.py[i]-g3,g3*2,g3*2)}
     c.globalAlpha=1}
   c.globalCompositeOperation='source-over';
-  for(const i of ord){const pp=B.pp[i],a=da(i),f=B.vocab[i].freq,col=NC[B.col[i]],r=(1.8+Math.sqrt(f)*1.35)*pp,dim=foc>=0&&B.emb[i*HN+foc]<.3?.25:1;
+  for(const i of ord){const pp=B.pp[i],a=da(i),f=B.vocab[i].freq,col=NC[B.col[i]],r=(1.8+Math.sqrt(f)*1.35)*pp*ZR,dim=foc>=0&&B.emb[i*HN+foc]<.3?.25:1;
     c.fillStyle=rgba(col,a*dim);c.beginPath();c.arc(B.px[i],B.py[i],r,0,7);c.fill();
     if(act[i]>.35){c.fillStyle=rgba(C.fg,Math.min(1,act[i]-.35)*a);c.beginPath();c.arc(B.px[i],B.py[i],r*.5,0,7);c.fill()}
     if(i===B.sel){c.strokeStyle=rgba(C.red,1);c.lineWidth=1.4;c.beginPath();c.arc(B.px[i],B.py[i],r+5,0,7);c.stroke()}
-    const show=V<=70||f>=2||i===B.hover||i===B.sel||act[i]>.35||(foc>=0&&B.emb[i*HN+foc]>.5);
-    if(show){const big=i===B.sel||i===B.hover;c.font=`${big?'700':'400'} ${Math.round((big?13:11)*Math.min(1.12,pp))}px ${SANS}`;c.textAlign='left';
+    const show=V<=70||B.zoom>1.7||f>=2||i===B.hover||i===B.sel||act[i]>.35||(foc>=0&&B.emb[i*HN+foc]>.5);
+    if(show){const big=i===B.sel||i===B.hover;c.font=`${big?'700':'400'} ${Math.round((big?13:11)*Math.min(1.12,pp)*ZF)}px ${SANS}`;c.textAlign='left';
       c.fillStyle=big?rgba(C.fg,1):rgba([205,205,201],Math.min(1,(.45+act[i]*.55+(f>=3?.15:0))*a*dim));c.fillText(B.vocab[i].label,B.px[i]+r+6,B.py[i]+4)}}
 }
 function nearest(mx,my){let best=-1,bd=18*18;if(!B.px)return-1;for(let i=0;i<B.vocab.length;i++){const dx=B.px[i]-mx,dy=B.py[i]-my,d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}}return best}
-brainCv.addEventListener('pointerdown',e=>{brainCv.setPointerCapture(e.pointerId);B.drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now()};brainCv.classList.add('dragging')});
-brainCv.addEventListener('pointermove',e=>{const r=brainCv.getBoundingClientRect();
-  if(B.drag){const dx=e.clientX-B.drag.x,dy=e.clientY-B.drag.y,now=performance.now();B.yaw+=dx*.006;B.pitch=clamp(B.pitch+dy*.005,-1.3,1.3);B.vyaw=dx*.006/Math.max(8,now-B.drag.t);B.drag.x=e.clientX;B.drag.y=e.clientY;B.drag.t=now}
-  else{B.hover=nearest(e.clientX-r.left,e.clientY-r.top);brainCv.style.cursor=B.hover>=0?'pointer':''}});
-brainCv.addEventListener('pointerup',e=>{const d=B.drag;B.drag=null;brainCv.classList.remove('dragging');if(!d)return;
-  if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<5){const r=brainCv.getBoundingClientRect(),i=nearest(e.clientX-r.left,e.clientY-r.top);if(i>=0)ask(i);else{B.sel=-1;renderAssoc()}}});
-brainCv.addEventListener('pointerleave',()=>{B.hover=-1});
+function zoomAt(sx,sy,k){const z0=B.zt,z1=clamp(z0*k,.5,8);if(Math.abs(z1-z0)<1e-4)return;B.ptx=sx-B.cx-(sx-B.cx-B.ptx)*z1/z0;B.pty=sy-B.cy-(sy-B.cy-B.pty)*z1/z0;B.zt=z1;zoomLabel()}
+function zoomReset(){B.zt=1;B.ptx=0;B.pty=0;zoomLabel()}
+function zoomLabel(){$('#bZoomVal').textContent=Math.round(B.zt*100)+'%'}
+const local=e=>{const r=brainCv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+brainCv.addEventListener('pointerdown',e=>{brainCv.setPointerCapture(e.pointerId);B.armed=true;B.ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(B.ptrs.size===2){const[a,b]=[...B.ptrs.values()];B.pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2};B.drag=null;return}
+  B.drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,t:performance.now(),pan:e.shiftKey||e.button===1};brainCv.classList.add('dragging')});
+brainCv.addEventListener('pointermove',e=>{const[lx,ly]=local(e);
+  if(B.ptrs.has(e.pointerId))B.ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(B.pinch&&B.ptrs.size===2){const[a,b]=[...B.ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,r=brainCv.getBoundingClientRect();
+    B.ptx+=mx-B.pinch.mx;B.pty+=my-B.pinch.my;B.panX=B.ptx;B.panY=B.pty;zoomAt(mx-r.left,my-r.top,d/Math.max(1,B.pinch.d));B.pinch={d,mx,my};return}
+  if(B.drag){const dx=e.clientX-B.drag.x,dy=e.clientY-B.drag.y,now=performance.now();
+    if(B.drag.pan||e.shiftKey){B.ptx+=dx;B.pty+=dy;B.panX=B.ptx;B.panY=B.pty}
+    else{B.yaw+=dx*.006;B.pitch=clamp(B.pitch+dy*.005,-1.3,1.3);B.vyaw=dx*.006/Math.max(8,now-B.drag.t)}
+    B.drag.x=e.clientX;B.drag.y=e.clientY;B.drag.t=now}
+  else{B.hover=nearest(lx,ly);brainCv.style.cursor=B.hover>=0?'pointer':''}});
+brainCv.addEventListener('pointerup',e=>{B.ptrs.delete(e.pointerId);if(B.ptrs.size<2)B.pinch=null;const d=B.drag;B.drag=null;brainCv.classList.remove('dragging');if(!d)return;
+  if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<5){const[lx,ly]=local(e),i=nearest(lx,ly);if(i>=0)ask(i);else{B.sel=-1;renderAssoc()}}});
+brainCv.addEventListener('pointercancel',e=>{B.ptrs.delete(e.pointerId);B.pinch=null;B.drag=null;brainCv.classList.remove('dragging')});
+brainCv.addEventListener('pointerleave',()=>{B.hover=-1;if(EMBED)B.armed=false});
+brainCv.addEventListener('wheel',e=>{
+  if(EMBED&&!B.armed&&!(e.ctrlKey||e.metaKey)){const h=$('#bZoomHint');if(h){h.classList.add('show');clearTimeout(h._t);h._t=setTimeout(()=>h.classList.remove('show'),1600)}return}
+  e.preventDefault();const[lx,ly]=local(e);zoomAt(lx,ly,Math.exp(-clamp(e.deltaY,-120,120)*(e.deltaMode===1?.03:.0011)))},{passive:false});
+brainCv.addEventListener('dblclick',e=>{const[lx,ly]=local(e);if(nearest(lx,ly)<0)zoomReset()});
+$('#bZoomIn').onclick=()=>zoomAt(B.cx,B.cy,1.4);
+$('#bZoomOut').onclick=()=>zoomAt(B.cx,B.cy,1/1.4);
+$('#bZoomReset').onclick=zoomReset;
+document.addEventListener('keydown',e=>{if(active!=='brain'||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return;
+  if(e.key==='+'||e.key==='=')zoomAt(B.cx,B.cy,1.25);else if(e.key==='-')zoomAt(B.cx,B.cy,1/1.25);else if(e.key==='0')zoomReset()});
 
 const ccss=i=>`rgb(${NC[B.col[i]].join(',')})`;
 function renderNotes(){
