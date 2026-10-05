@@ -5,10 +5,10 @@ window.AFR_DEFAULT_PRESET = 'cv';
 window.AFR_PRESETS = {
   cv: {
     label: 'Pedro Gómez · CV',
-    banner: 'Este es mi cerebro: una red neuronal entrenada con mis dos CV. Pulsa una tecnología o busca un concepto y verás con qué lo relaciona y dónde lo he usado.',
+    banner: 'Este es mi cerebro: una red neuronal entrenada con mis dos CV y con lo que cuento de mí en una entrevista. Pulsa un concepto o busca uno y verás con qué lo relaciona y dónde aparece.',
     tag: 'CV',
     focus: 'java',
-    picks: ['Java', 'Python', 'Playwright', 'React', 'Cloudflare Workers', 'IA agéntica', 'PostgreSQL', 'Docker'],
+    picks: ['Java', 'Python', 'React', 'IA agéntica', 'ORBIS', 'AFRX Studios', 'Inglés', 'Liderazgo'],
     notes: [
       'Desarrollador backend con Java y "Spring Boot", orientado a "APIs REST", SQL y arquitecturas modulares',
       'Python para "QA Automation" con Selenium, Playwright, Pytest y pruebas "end-to-end"',
@@ -40,7 +40,38 @@ window.AFR_PRESETS = {
       'Frontend con React, TypeScript, JavaScript, HTML, CSS y Tailwind',
       'Bases de datos: PostgreSQL, MySQL, MariaDB, MongoDB, Flyway y SQL',
       'AFR-MIND: red neuronal propia en JavaScript con backpropagation, embeddings e interpretabilidad',
-      'Disponible en Granada, presencial o remoto'
+      'Disponible ya en Granada, en remoto o híbrido, con disponibilidad para viajar',
+      'Busco mi primer puesto como desarrollador junior Java y backend',
+      '"AFRX Studios": mi estudio de grabación de música urbana y artistas emergentes de Granada',
+      'Grabación, mezcla y mastering con "FL Studio", "Logic Pro" y "Pro Tools"',
+      'Sonido en directo: mesas de mezclas, montaje de escenarios y microfonía de batería con condensadores y dinámicos',
+      'En ORBIS programé el análisis de audio: FFT, RMS y sockets en tiempo real hacia Blender',
+      'ORBIS movía la esfera de Blender en tiempo real con un hilo que reescribía un JSON varias veces por segundo',
+      'Depurar código es como ecualizar: pulir detalles, dejar espacio a lo importante y quitar impurezas',
+      '"Tune?" nace del estudio: tonalidad para el autotune y BPM para la sesión de "FL Studio"',
+      'Perfil híbrido: desarrollo de software e "ingeniería de audio"',
+      'Oído técnico: precisión, detalle y perfeccionismo aplicados a las pruebas',
+      'Inglés nivel C1 hablado y escrito, sin certificado: preparación Cambridge e intercambio en "Estados Unidos"',
+      'Comunicación: explico temas técnicos a personas no técnicas con ejemplos de su día a día',
+      'Minucioso, resolutivo y comprometido: los problemas de la empresa los trato como propios',
+      'Liderazgo en el equipo de comunicación de "Estación Diseño": coordinación e informe semanal',
+      'Feedback con empatía y diálogo para resolver desacuerdos técnicos',
+      'Docente de IA en el máster de "diseño gráfico": branding, generación de imágenes y mockups',
+      'APILeads: CRM de leads para el equipo comercial con llamadas, correos automáticos y WhatsApp',
+      'Organización: registro diario, problemas grandes divididos en tareas pequeñas y prioridades',
+      'Automatizaciones propias, como un bot que lee el correo y clasifica ofertas de empleo',
+      'Antes de cada push: pruebas unitarias, de frontend, backend, accesibilidad y responsive, y revisión de "clean code"',
+      'Producción vigilada a diario en Cloudflare: tráfico, límites y tiempos de carga',
+      '"IA agéntica" a diario con "Claude Code" y Codex, sin compartir datos sensibles de la empresa',
+      'Interés en IA aplicada a la salud: fármacos, vacunas y enfermedades',
+      '"Biblioteca Estación Diseño" da servicio a unos 300 alumnos y sustituyó la libreta de préstamos',
+      'Kyndryl: más de 20 "navegaciones sintéticas" y entre 40 y 50 máquinas monitorizadas con Splunk e "IBM ITM"',
+      '"Historia de la Moda" es mi web con más tráfico, sobre todo su biblioteca',
+      'FinanX es mi proyecto favorito: lee los movimientos del banco y explica con gráficas dónde se va el dinero',
+      'Experiencia laboral fuera del sector tech: conozco los problemas reales de una empresa',
+      'Programar es crear: la música me aporta originalidad y productividad',
+      'Ajedrez a diario de forma autodidacta, pádel, fútbol y cine',
+      'Experto encontrando soluciones'
     ]
   }
 };
