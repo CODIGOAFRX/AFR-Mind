@@ -168,12 +168,12 @@ function ask(i,quiet){
 const brainCv=$('#brain');ro.observe(brainCv);
 function drawBrain(dt){
   const {w,h}=sz(brainCv);if(!w)return;const c=ctx2(brainCv);c.clearRect(0,0,w,h);
-  const V=B.vocab.length,cx=w/2,cy=h/2+8;
+  const V=B.vocab.length,hT=$('.hud.top').offsetHeight||0,hB=$('.hud.bot').offsetHeight||0,aTop=Math.min(hT,h*.45),aBot=Math.max(aTop+120,h-hB),cx=w/2,cy=(aTop+aBot)/2;
   if(!V){c.textAlign='center';c.font=`400 26px ${SERIF}`;c.fillStyle=rgba(C.fg,.9);c.fillText('Tu cerebro está vacío.',cx,cy-6);c.font=`400 13px ${SANS}`;c.fillStyle=rgba(C['fg-3'],1);c.fillText('Escribe tu primer recuerdo a la izquierda y nacerán las primeras neuronas.',cx,cy+20);return}
   if(!B.drag){B.yaw+=B.vyaw*dt+(RM?0:dt*.00005);B.vyaw*=.94}
   const cY=Math.cos(B.yaw),sY=Math.sin(B.yaw),cP=Math.cos(B.pitch),sP=Math.sin(B.pitch),p=B.pos;
   let rms=0;for(let k=0;k<V*3;k++)rms+=p[k]*p[k];rms=Math.sqrt(rms/V)||1;B.fitR+=(rms-B.fitR)*.06;
-  const fr=Math.max(.15,B.fitR)*1.75,scale=Math.min(w,h-150)*.5/fr,F=3.4;
+  const fr=Math.max(.15,B.fitR)*1.75,scale=Math.min(w*.92,aBot-aTop)*.5/fr,F=3.4;
   if(!B.px||B.px.length!==V){B.px=new Float32Array(V);B.py=new Float32Array(V);B.pz=new Float32Array(V);B.pp=new Float32Array(V)}
   for(let i=0;i<V;i++){const x=p[i*3],y=p[i*3+1],z=p[i*3+2],x1=x*cY-z*sY,z1=x*sY+z*cY,y1=y*cP-z1*sP,z2=y*sP+z1*cP,zn=z2/fr,pp=F/(F+zn*1.4);
     B.px[i]=cx+x1*scale*pp;B.py[i]=cy-y1*scale*pp;B.pz[i]=zn;B.pp[i]=pp}
@@ -257,7 +257,7 @@ function renderHidden(){
   if(!B.done){box.innerHTML='<div class="empty">Aparecerán cuando la memoria se consolide.</div>';return}
   if(!c.length){box.innerHTML='<div class="empty">Ninguna todavía. Con más notas la red empieza a deducir relaciones.</div>';return}
   for(const[i,j,s]of c.slice(0,6)){const r=document.createElement('button');r.className='arow';
-    r.innerHTML=`<span class="w"><span>${esc(B.vocab[i].label)} <span style="color:var(--fg-3)">↔</span> ${esc(B.vocab[j].label)}</span></span><span class="bar"><i style="width:${(s*100).toFixed(0)}%;background:var(--red)"></i></span><span class="v">${(s*100).toFixed(0)}%</span>`;
+    r.innerHTML=`<span class="w"><span>${esc(B.vocab[i].label)} <span style="color:var(--fg-3)">·</span> ${esc(B.vocab[j].label)}</span></span><span class="bar"><i style="width:${(s*100).toFixed(0)}%;background:var(--red)"></i></span><span class="v">${(s*100).toFixed(0)}%</span>`;
     r.title='Similitud entre cómo la red representa los dos conceptos';r.onclick=()=>ask(i);box.append(r)}
 }
 let neuronSig='';
@@ -517,7 +517,7 @@ function renderInsp(){const box=$('#insp'),s=lab.sel;
   box.innerHTML=`<span class="lbl">${l===L?'Salida':'Capa '+l+' · neurona '+(j+1)}</span><h4>${l===L?'Decisión final':'Neurona '+(j+1)}</h4>`;
   box.append(iMapCv);const p=document.createElement('p');p.id='iDesc';box.append(p);
   if(l<L){const a=document.createElement('div');a.style.cssText='display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--line)';
-    a.innerHTML=`<span class="lbl">Si la apagas</span><div class="abl"><span id="iOn">–</span><span class="ar">→</span><span id="iOff">–</span><span class="d" id="iD"></span></div><button class="btn sm" id="iTog" style="justify-self:start"></button>`;box.append(a);
+    a.innerHTML=`<span class="lbl">Si la apagas</span><div class="abl"><span id="iOn">–</span><span class="ar">›</span><span id="iOff">–</span><span class="d" id="iD"></span></div><button class="btn sm" id="iTog" style="justify-self:start"></button>`;box.append(a);
     a.querySelector('#iTog').onclick=()=>{const m=net.mask[l];m[j]=m[j]?0:1;lab.gridDirty=true;if(lab.scan)computeImpact();updateInsp();toast(m[j]?'Neurona encendida de nuevo':'Neurona apagada: mira el mapa del plugin 02')}}
   const wsec=document.createElement('div');wsec.style.cssText='display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)';wsec.innerHTML='<span class="lbl">Lo que escucha</span><div class="wl" id="iW"></div>';box.append(wsec);
   updateInsp()}
@@ -558,7 +558,7 @@ function drawGD(dt){const {w,h}=sz(gdCv);if(!w)return;const c=ctx2(gdCv);c.clear
   gdT+=RM?0:dt;const steps=RM?24:Math.floor(gdT/300)%32;let x=2.2;const path=[x];for(let s=0;s<Math.min(steps,24);s++){const gr=(f(x+1e-3)-f(x-1e-3))/2e-3;x-=.18*gr;path.push(x)}
   c.fillStyle=rgba(C['fg-3'],1);path.forEach(px=>{c.beginPath();c.arc(X(px),Y(f(px)),2,0,7);c.fill()});
   c.fillStyle=rgba(C.red,1);c.beginPath();c.arc(X(x),Y(f(x))-6,6,0,7);c.fill();
-  c.font=`400 11px ${MONO}`;c.fillStyle=rgba(C['fg-3'],1);c.textAlign='left';c.fillText('error',24,22);c.textAlign='right';c.fillText('valor de un peso →',w-24,h-8)}
+  c.font=`400 11px ${MONO}`;c.fillStyle=rgba(C['fg-3'],1);c.textAlign='left';c.fillText('error',24,22);c.textAlign='right';c.fillText('valor de un peso',w-24,h-8)}
 
 function guideFrame(dt){
   lab.frame++;

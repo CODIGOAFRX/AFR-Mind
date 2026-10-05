@@ -241,6 +241,8 @@ input[type=range]:active::-webkit-slider-thumb{background:var(--red)}
   .picks{justify-content:flex-start;max-width:100%}
   .search input{width:100%}
   html.embed #tab-brain.on{display:flex}
+  .pick:nth-child(n+5){display:none}
+  html.embed .b-stage{height:600px}
   .count .n{font-size:24px}
   .p1,.p2,.p3{grid-template-columns:1fr}
   .net-wrap{border-right:0;border-bottom:1px solid var(--line);min-height:340px}
