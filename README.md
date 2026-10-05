@@ -54,7 +54,8 @@ npm run dev       # sirve dist con Wrangler en local
 ## Despliegue
 
 Worker de Cloudflare con archivos estáticos (`wrangler.jsonc`), enganchado a la ruta `pedrogomez.dev/proyecto/afr-mind`.
-Cada push a `main` ejecuta `.github/workflows/deploy.yml`, que comprueba, construye y despliega si el repositorio tiene los secretos `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`.
+Cloudflare Workers Builds está conectado a este repositorio: cada push a `main` ejecuta `npm run build` y `npx wrangler deploy`.
+GitHub Actions (`.github/workflows/ci.yml`) comprueba y construye en cada push y pull request.
 
 ---
 
