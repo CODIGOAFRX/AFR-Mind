@@ -251,6 +251,10 @@ brainCv.addEventListener('pointermove',e=>{const[lx,ly]=local(e);
   else{B.hover=nearest(lx,ly);brainCv.style.cursor=B.hover>=0?'pointer':''}});
 brainCv.addEventListener('pointerup',e=>{B.ptrs.delete(e.pointerId);if(B.ptrs.size<2)B.pinch=null;const d=B.drag;B.drag=null;brainCv.classList.remove('dragging');if(!d)return;
   if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<(e.pointerType==='touch'?10:5)){const[lx,ly]=local(e),i=nearest(lx,ly);if(i>=0){ask(i);peekAssoc()}else{B.sel=-1;renderAssoc()}}});
+// La rueda pulsada mueve el cerebro: sin esto, en Windows el navegador activa su autodesplazamiento
+// y, como el cerebro no tiene scroll propio, arrastra la página que lo contiene (portfolio con iframe)
+brainCv.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault()});
+brainCv.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault()});
 brainCv.addEventListener('pointercancel',e=>{B.ptrs.delete(e.pointerId);B.pinch=null;B.drag=null;brainCv.classList.remove('dragging')});
 brainCv.addEventListener('pointerleave',()=>{B.hover=-1;if(EMBED)B.armed=false});
 brainCv.addEventListener('wheel',e=>{
