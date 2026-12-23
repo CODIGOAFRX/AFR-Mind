@@ -128,7 +128,7 @@ window.AFR_PRESETS = {
       ['IA agéntica a diario con Claude Code, Codex, OpenCode, Antigravity y OpenClaw', 4],
       ['Orquestador que planifica, subagente que implementa y tester que escribe pruebas unitarias, de integración y end-to-end', 4],
       ['Arnés de cada proyecto en Claude Code: CLAUDE.md, subagentes, hooks, skills y servidores MCP', 4],
-      ['AFR · Claude Skills: mantengo un catálogo de 96 skills de web y backend para Claude Code', 4],
+      ['AFR · Claude Skills: mantengo un catálogo de 108 skills de web y backend para Claude Code', 4],
       ['Prompt engineering y subagentes con revisión de código, revisión de seguridad y Playwright antes de dar nada por bueno', 4],
       /* resúmenes del CV, sin fecha */
       ['Backend con Java, Spring Boot, Spring Security, Spring Data JPA, Hibernate y Spring Cloud Gateway', null],
