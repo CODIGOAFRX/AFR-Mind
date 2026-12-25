@@ -14,7 +14,7 @@ window.AFR_PRESETS = {
     banner: 'Una red neuronal entrenada en tu navegador con mis dos CV y mis proyectos.',
     tag: 'CV',
     focus: 'Java',
-    picks: ['Java', 'IA agéntica', 'Playwright', 'React', 'AF Studio', 'Durable Objects'],
+    picks: ['Java', 'IA agéntica', 'Playwright', 'React', 'AF Studio', 'CaseFlow'],
     areas: [
       { id: 'backend', nombre: 'Backend y datos SQL', color: '#5b9dff', lobulo: 'frontal' },
       { id: 'frontend', nombre: 'Frontend y 3D', color: '#ffd24a', lobulo: 'occipital' },
@@ -27,14 +27,14 @@ window.AFR_PRESETS = {
       { id: 'perfil', nombre: 'Trayectoria y perfil', color: '#9fb0b8', lobulo: 'limbico' }
     ],
     conceptos: {
-      backend: ['Java|Java 8|Java 11|Java 17|Java 21', 'Spring Boot|SpringBoot', 'Spring Security', 'Spring Data JPA|JPA', 'Hibernate', 'Spring Cloud Gateway', 'APIs REST|API REST|REST API|REST APIs|RESTful|REST', 'Microservicios|microservices|microservicio', 'Arquitectura hexagonal|hexagonal|puertos y adaptadores|ports and adapters|clean architecture', 'OpenAPI|Swagger', 'Maven', 'SOLID', 'Clean code|código limpio', 'PHP|PHP 8', 'Python|Python 3', 'JWT', 'SQL', 'PostgreSQL|Postgres', 'MySQL', 'MariaDB', 'MongoDB|NoSQL', 'Flyway', 'SQLite', 'Drizzle', 'Patrón Saga|saga', 'Circuit breaker', 'Idempotencia|idempotency', 'Outbox transaccional|transactional outbox', 'Doble partida', 'Dead-Letter Queue|DLQ', 'SSE|Server-Sent Events', 'WebSocket|WebSockets', 'SHA-256', 'HMAC', 'Concurrencia|concurrency', 'Sockets', 'Rust', 'C#', 'WinForms'],
-      frontend: ['React|React 19|ReactJS|React.js', 'TypeScript', 'JavaScript|ES6', 'HTML|HTML5', 'CSS|CSS3', 'Tailwind|Tailwind CSS|TailwindCSS', 'Vite', 'Three.js|ThreeJS', 'WebGL', 'Canvas', 'Web Workers', 'WebAssembly|WASM', 'TeaVM', 'WebView2', 'Físicas propias', 'Animación procedural', 'Accesibilidad|accessibility|WCAG|a11y', 'Diseño responsive|responsive'],
+      backend: ['Java|Java 8|Java 11|Java 17|Java 21', 'Spring Boot|SpringBoot', 'Spring Security', 'Spring Data JPA|JPA', 'Hibernate', 'Spring Cloud Gateway', 'APIs REST|API REST|REST API|REST APIs|RESTful|REST', 'Microservicios|microservices|microservicio', 'Arquitectura hexagonal|hexagonal|puertos y adaptadores|ports and adapters|clean architecture', 'OpenAPI|Swagger', 'Maven', 'SOLID', 'Clean code|código limpio', 'PHP|PHP 8', 'Python|Python 3', 'JWT', 'SQL', 'PostgreSQL|Postgres', 'MySQL', 'MariaDB', 'MongoDB|NoSQL', 'Flyway', 'SQLite', 'Drizzle', 'Patrón Saga|saga', 'Circuit breaker', 'Idempotencia|idempotency', 'Outbox transaccional|transactional outbox', 'Doble partida', 'Dead-Letter Queue|DLQ', 'SSE|Server-Sent Events', 'WebSocket|WebSockets', 'SHA-256', 'HMAC', 'Concurrencia|concurrency', 'Sockets', 'Rust', 'Node.js|NodeJS|Node', 'C#', 'WinForms', 'API de Windows|Windows API|Win32'],
+      frontend: ['React|React 19|ReactJS|React.js', 'TypeScript', 'JavaScript|ES6', 'HTML|HTML5', 'CSS|CSS3', 'Tailwind|Tailwind CSS|TailwindCSS', 'Vite', 'Three.js|ThreeJS', 'WebGL', 'Rapier', 'Canvas', 'Web Workers', 'WebAssembly|WASM', 'TeaVM', 'WebView2', 'Electron', 'Tauri', 'Físicas propias', 'Animación procedural', 'Accesibilidad|accessibility|WCAG|a11y', 'Diseño responsive|responsive'],
       pruebas: ['QA Automation|automatización de pruebas|test automation', 'Selenium|Selenium WebDriver', 'Playwright', 'Navegaciones sintéticas|navegación sintética|synthetic monitoring|monitorización sintética', 'Pruebas end-to-end|end-to-end|E2E', 'Pruebas unitarias|unit testing|unit tests|tests unitarios', 'Pytest', 'Vitest', 'JUnit|JUnit 5', 'Mockito', 'jqwik', 'ArchUnit', 'Testcontainers', 'PHPUnit', 'PHPStan', 'Postman|API testing', 'XPath', 'Splunk', 'IBM ITM|ITM', 'Observabilidad|observability', 'Análisis de incidencias|incidencias|troubleshooting'],
       cloud: ['Docker|Docker Compose|contenedores', 'Git', 'GitHub', 'GitLab', 'GitHub Actions', 'CI/CD|integración continua|continuous integration', 'Linux', 'Bash|shell scripting', 'Cloudflare Workers|Cloudflare|serverless', 'Cloudflare Containers', 'Durable Objects', 'D1', 'R2', 'Cloudflare Pages', 'AWS|Amazon Web Services', 'WiX', 'Resend', 'Turnstile'],
       agentes: ['IA agéntica|agentes de IA|AI agents|agentic|agentes', 'Claude Code|Claude', 'Codex', 'OpenCode', 'Antigravity', 'OpenClaw', 'Subagentes|subagente|subagents', 'Skills', 'Hooks', 'MCP|Model Context Protocol', 'Prompt engineering|prompting|prompts', 'Orquestador|orquestación|orchestration', 'CLAUDE.md', 'Revisión de código|code review', 'Revisión de seguridad'],
       ml: ['Machine Learning|aprendizaje automático', 'Deep Learning|aprendizaje profundo', 'TensorFlow', 'Keras', 'Scikit-learn|sklearn', 'Pandas', 'NumPy', 'SciPy', 'PySpark|Spark', 'Pipelines ETL|ETL', 'Big Data', 'Redes neuronales|red neuronal|neural networks', 'Backpropagation', 'Embeddings', 'Interpretabilidad', 'Monte Carlo', 'VaR', 'Expected Shortfall', 'Auditoría de sesgos'],
       audio: ['Web Audio', 'MIDI', 'Mezcla', 'Mastering', 'Grabación', 'FL Studio', 'Pro Tools', 'Logic Pro', 'Sonido en directo', 'FFT', 'Blender'],
-      proyectos: ['PayAF', 'BookAF', 'SagaAF', 'RiesgoAF', 'AF Studio', 'Consigna', 'Biblioteca Estación Diseño|Biblioteca', 'Leads', 'PERA ERP', 'Poda', 'RIPCLOUD', 'FinanX', 'AFORO', 'LibretAF', 'MealsAF', 'AFR-MIND', 'AFR · Claude Skills', 'Neon Gambit', 'EscapAF', 'Protocolo: Polo Norte', 'Ráfaga 3D', 'Ímpetu', 'ORBIS', 'ORBIS 2', 'Tune?', 'GSMFair', 'TrackMix', 'Historia de la Moda', 'AfroPX Music', 'SCORM a PDF', 'Horizonte'],
+      proyectos: ['PayAF', 'BookAF', 'SagaAF', 'RiesgoAF', 'AF Studio', 'Consigna', 'Biblioteca Estación Diseño|Biblioteca', 'Leads', 'PERA ERP', 'Poda', 'RIPCLOUD', 'FinanX', 'AFORO', 'LibretAF', 'MealsAF', 'AFR-MIND', 'AFR · Claude Skills', 'Neon Gambit', 'EscapAF', 'Protocolo: Polo Norte', 'Ráfaga 3D', 'Ímpetu', 'ORBIS', 'ORBIS 2', 'Tune?', 'CaseFlow', 'Cuadro', 'Caudal', 'Publicador', 'CobrAF', 'LODO', 'Alhambra', 'Vértigo', 'GSMFair', 'TrackMix', 'Historia de la Moda', 'AfroPX Music', 'SCORM a PDF', 'Horizonte'],
       perfil: ['Estación Diseño', 'Kyndryl', 'El Corte Inglés', 'DAM', 'MEDAC', 'UCAM', 'Curva Polar', 'AFRX Studios', 'Docente de IA|docencia de IA', 'E-learning', 'SCORM', 'Veri*Factu', 'Equipo ágil|ágil|ágiles|agile|scrum', 'Inglés|English', 'Francés', 'Granada', 'Remoto|remote|teletrabajo', 'Comunicación|comunicarse', 'Liderazgo', 'Trabajo en equipo|teamwork', 'Ajedrez']
     },
     etapas: [
@@ -54,7 +54,9 @@ window.AFR_PRESETS = {
       'Historia de la Moda': 'https://historiadelamoda.net', 'AfroPX Music': 'https://afropxmusic.com',
       'ORBIS': 'https://github.com/CODIGOAFRX/ORBIS', 'GSMFair': 'https://github.com/CODIGOAFRX/sesgo_framework',
       'TrackMix': 'https://github.com/CODIGOAFRX/TrackMix', 'AFR · Claude Skills': '/proyecto/skills/',
-      'AFR-MIND': 'https://github.com/CODIGOAFRX/AFR-Mind'
+      'AFR-MIND': 'https://github.com/CODIGOAFRX/AFR-Mind',
+      'CaseFlow': '/proyecto/caseflow/', 'Cuadro': '/proyecto/cuadro/', 'Caudal': '/proyecto/caudal/', 'Publicador': '/proyecto/publicador/',
+      'CobrAF': '/proyecto/cobraf/', 'LODO': '/proyecto/lodo/', 'Alhambra': '/proyecto/alhambra/', 'Vértigo': '/proyecto/vertigo/'
     },
     notas: [
       /* 2019 · audio */
@@ -125,6 +127,17 @@ window.AFR_PRESETS = {
       ['Ráfaga 3D: motocross con físicas propias, Three.js y Web Audio', 4],
       ['Ímpetu: parkour en 3D con animación procedural, Three.js y Web Audio', 4],
       ['Horizonte: un agujero negro dibujado en directo con WebGL', 4],
+      ['CaseFlow: una oficina en 3D donde agentes de IA atienden los casos de una tienda, con Rust, SQLite y Three.js', 4],
+      ['CaseFlow: el agente decide y el servidor en Rust manda, con herramientas por MCP y cada movimiento en directo por SSE', 4],
+      ['CaseFlow lo construyeron un orquestador y dos subagentes: uno para el servidor y otro para las pruebas', 4],
+      ['Cuadro: aplicación en Rust con la API de Windows que dibuja qué servicios corren en el PC y levanta un proyecto con un botón', 4],
+      ['Cuadro ve también los contenedores de Docker y los repositorios de Git, con interfaz en JavaScript', 4],
+      ['Caudal: límites y tokens de Claude Code, Codex y Antigravity por proyecto, con Node.js, Electron, SQLite y Canvas', 4],
+      ['Publicador: con Rust, Tauri y TypeScript, publica un proyecto con un botón, del repositorio en GitHub a la demo en Cloudflare Workers', 4],
+      ['CobrAF: clientes, trabajos y cobros con JavaScript, Cloudflare Workers, D1, Durable Objects y SQLite', 4],
+      ['LODO: carreras todoterreno en 3D con Three.js, choques con Rapier en WebAssembly, vehículos hechos en Blender y Web Audio', 4],
+      ['Alhambra: un día en los palacios de Granada en ocho escenas de WebGL movidas por el scroll, en Cloudflare Workers', 4],
+      ['Vértigo: juego en un único HTML con JavaScript y WebGL, probado con Node.js y Playwright', 4],
       ['IA agéntica a diario con Claude Code, Codex, OpenCode, Antigravity y OpenClaw', 4],
       ['Orquestador que planifica, subagente que implementa y tester que escribe pruebas unitarias, de integración y end-to-end', 4],
       ['Arnés de cada proyecto en Claude Code: CLAUDE.md, subagentes, hooks, skills y servidores MCP', 4],
@@ -149,7 +162,7 @@ window.AFR_PRESETS = {
     ],
     /* Lo que una oferta puede pedir y no está en el CV. El segundo valor es lo más cercano que sí está. */
     ajenos: {
-      'Kubernetes|K8s': 'Docker', 'Angular': 'React', 'Vue|Vue.js': 'React', 'Svelte': 'React', 'Next.js|NextJS': 'React', 'Node.js|NodeJS|Node': 'JavaScript', 'NestJS': 'TypeScript', 'Express': 'JavaScript', 'GraphQL': 'APIs REST',
+      'Kubernetes|K8s': 'Docker', 'Angular': 'React', 'Vue|Vue.js': 'React', 'Svelte': 'React', 'Next.js|NextJS': 'React', 'NestJS': 'TypeScript', 'Express': 'JavaScript', 'GraphQL': 'APIs REST',
       'Kafka': 'Outbox transaccional', 'RabbitMQ': 'Dead-Letter Queue', 'Redis': null, 'Azure': 'Cloudflare Workers', 'GCP|Google Cloud': 'Cloudflare Workers', 'Terraform': null, 'Ansible': 'Bash', 'Jenkins': 'GitHub Actions',
       'Cypress': 'Playwright', 'Appium': 'Selenium', 'Cucumber|Gherkin': 'Pruebas end-to-end', 'JMeter': null, 'Jest': 'Vitest', 'Robot Framework': 'Pytest', 'TestNG': 'JUnit', '.NET|ASP.NET': 'C#', 'Go|Golang': null, 'Ruby|Rails': null, 'Laravel': 'PHP', 'Symfony': 'PHP',
       'Django': 'Python', 'Flask': 'Python', 'FastAPI': 'Python', 'Kotlin': 'Java', 'Scala': 'Java', 'Quarkus': 'Spring Boot', 'Gradle': 'Maven', 'Swift': null, 'Oracle|PL/SQL': 'SQL', 'SQL Server|T-SQL': 'SQL', 'Elasticsearch|ELK': 'Splunk',

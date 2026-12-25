@@ -306,9 +306,11 @@ function camino(sim, co, V, a, b, peaje) {   // cada salto se apoya en una nota 
 }
 /* Lee una oferta y separa lo que está en el CV de lo que no. No puntúa: enseña. */
 function encajar(texto, preset, idx) {
-  const cv = lector(Object.values(preset.conceptos).flat().map(partir)), fuera = Object.entries(preset.ajenos || {}).map(([k, cerca]) => ({ ...partir(k), cerca })), aj = lector(fuera.length ? fuera : [{ nombre: '\u0000', alias: [] }]);
+  // Un proyecto cuenta sólo con mayúscula: «cuadro de mando» no es Cuadro ni «biblioteca de componentes» es la Biblioteca.
+  const leeCv = lector(Object.values(preset.conceptos).flat().map(partir)), proyectos = new Set((preset.conceptos.proyectos || []).map(s => partir(s).nombre)), nfc = texto.normalize('NFC');
+  const cv = () => leeCv(texto).filter(({ clave, ini }) => !proyectos.has(clave) || /\p{Lu}/u.test(nfc[ini])), fuera = Object.entries(preset.ajenos || {}).map(([k, cerca]) => ({ ...partir(k), cerca })), aj = lector(fuera.length ? fuera : [{ nombre: '\u0000', alias: [] }]);
   const cuenta = (l, f) => { const m = new Map(); for (const { clave } of l) if (f(clave)) m.set(clave, (m.get(clave) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1]).map(x => x[0]); };
-  return { estan: cuenta(cv(texto), k => idx.has(k)), faltan: cuenta(aj(texto), () => true).map(nombre => ({ nombre, cerca: fuera.find(f => f.nombre === nombre).cerca })) };
+  return { estan: cuenta(cv(), k => idx.has(k)), faltan: cuenta(aj(texto), () => true).map(nombre => ({ nombre, cerca: fuera.find(f => f.nombre === nombre).cerca })) };
 }
 
 g.AFRNucleo = { HN, azar, fold, foldPos, lector, corpus, Red, preparar, representar, sinapsis, Libre, anatomia, tejido, dentro, racimos, tiempo, capas, camino, encajar, LOBULO };

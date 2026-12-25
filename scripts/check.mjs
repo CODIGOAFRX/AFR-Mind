@@ -32,6 +32,8 @@ for (const [clave, P] of Object.entries(globalThis.AFR_PRESETS)) {
   // Herramientas.
   const cam = N.camino(sim, c.co, V, i('Kyndryl'), i('Claude Code')); assert(cam.length > 2 && cam[0] === i('Kyndryl') && cam.at(-1) === i('Claude Code'));
   const of = N.encajar('Java 17, REST APIs, C++, Kubernetes y JavaScript', P, c.idx); assert.deepEqual(of.estan.sort(), ['APIs REST', 'Java', 'JavaScript']); assert.deepEqual(of.faltan.map(f => f.nombre).sort(), ['C++', 'Kubernetes']);
+  assert.deepEqual(N.encajar('Un cuadro de mando y una biblioteca de componentes. Has hecho Cuadro.', P, c.idx).estan, ['Cuadro']);
+  assert(top('Tauri').includes('Rust')); assert(top('CaseFlow').includes('Rust')); assert(top('LODO').includes('Three.js'));
   console.log(`OK · ${clave}: ${V} conceptos, ${notas.length} notas, error ${error.toFixed(3)} (mínimo ${datos.suelo.toFixed(3)})`);
 }
 // Cerebro personal: vocabulario abierto y sin notas.
