@@ -69,6 +69,7 @@ const VISTAS = [
 const vista = () => VISTAS.find(v => v.id === B.vista);
 $('#vistas').innerHTML = VISTAS.map((v, i) => `<label title="${v.ayuda}"><input type="radio" name="vista" value="${v.id}"${i ? '' : ' checked'}><span>${v.nombre}</span></label>`).join('');
 $('#vistas').addEventListener('change', e => ponVista(e.target.value));
+for (const barra of document.querySelectorAll('[data-barra]')) AFRTransiciones.mirar(barra);
 function ponVista(id, quieto) {
   if (!VISTAS.some(v => v.id === id)) return; B.vista = id; const r = $(`#vistas input[value=${id}]`); if (r) r.checked = true;
   const v = vista(); cam.yt = v.yaw; cam.pt = v.pitch; cam.vy = 0; cam.yaw = ((cam.yaw - v.yaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI + v.yaw; cam.gira = false; cam.libre = performance.now() + 2600;

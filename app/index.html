@@ -9,12 +9,13 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="transiciones.css">
 </head>
 <body>
 <div id="app">
   <header class="barra">
     <div class="marca">AFR-MIND<span id="deQuien">El cerebro de Pedro Gómez</span></div>
-    <nav class="secciones" aria-label="Secciones">
+    <nav class="secciones" data-barra="secciones" aria-label="Secciones">
       <button type="button" data-ir="cerebro" aria-current="page">Cerebro</button>
       <button type="button" data-ir="guia">Cómo funciona</button>
       <a href="https://github.com/CODIGOAFRX/AFR-Mind" target="_blank" rel="noopener noreferrer">Código</a>
@@ -54,7 +55,7 @@
             <button type="button" class="redondo" id="aprPlay" aria-label="Repetir el aprendizaje"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.2v9.6L12.8 8z" fill="currentColor" stroke="none"/></svg></button>
             <div><label for="aprRango" id="aprTxt">Aprendiendo</label><input type="range" id="aprRango" min="0" max="0" value="0"></div>
           </div>
-          <div class="vistas" id="vistas" role="radiogroup" aria-label="Vista"></div>
+          <div class="vistas" data-barra="vista" id="vistas" role="radiogroup" aria-label="Vista"></div>
           <div class="zoom" role="group" aria-label="Zoom">
             <span class="aviso-zoom" id="avisoZoom" aria-hidden="true">Haz clic en el cerebro para usar la rueda</span>
             <button type="button" id="zMenos" aria-label="Alejar"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
@@ -65,7 +66,7 @@
       </div>
 
       <aside class="panel" aria-label="Detalle">
-        <div class="pestanas" role="tablist" aria-label="Herramientas">
+        <div class="pestanas" data-barra="panel" role="tablist" aria-label="Herramientas">
           <button role="tab" id="p-concepto" aria-controls="c-concepto" aria-selected="true">Concepto</button>
           <button role="tab" id="p-camino" aria-controls="c-camino" aria-selected="false" tabindex="-1">Camino</button>
           <button role="tab" id="p-oferta" aria-controls="c-oferta" aria-selected="false" tabindex="-1">Oferta</button>
@@ -135,7 +136,7 @@
           </div>
           <div class="plug">
             <div class="plug-head"><span class="plug-name"><span>02</span>Entrena una red</span>
-              <div class="seg" id="dsSeg"><button data-ds="circle" class="on">Círculo</button><button data-ds="xor">XOR</button><button data-ds="spiral">Espiral</button><button data-ds="gauss">Nubes</button></div></div>
+              <div class="seg" data-barra="datos" id="dsSeg"><button data-ds="circle" class="on">Círculo</button><button data-ds="xor">XOR</button><button data-ds="spiral">Espiral</button><button data-ds="gauss">Nubes</button></div></div>
             <div class="p2">
               <div class="net-wrap"><canvas id="ptNet" aria-label="Grafo de la red"></canvas></div>
               <div class="side">
@@ -155,7 +156,7 @@
               </button>
               <span class="lbl">Capas ocultas</span>
               <div class="lyrs" id="lyrs"></div>
-              <div class="seg" id="actSeg" style="margin-left:auto"><button data-act="tanh" class="on">tanh</button><button data-act="relu">ReLU</button></div>
+              <div class="seg" data-barra="activacion" id="actSeg" style="margin-left:auto"><button data-act="tanh" class="on">tanh</button><button data-act="relu">ReLU</button></div>
             </div>
           </div>
         </section>
@@ -216,6 +217,7 @@
 <script src="presets.js" defer></script>
 <script src="nucleo.js" defer></script>
 <script src="gl.js" defer></script>
+<script src="transiciones.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

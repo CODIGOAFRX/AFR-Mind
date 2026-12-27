@@ -26,25 +26,24 @@ a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 .marca{font-weight:600;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
 .marca span{font-weight:400;color:var(--fg-3);margin-left:10px}
 .secciones{display:flex;gap:4px}
-.secciones>*{padding:7px 12px;border-radius:var(--r);color:var(--fg-2);text-decoration:none;font-weight:450;transition:color .15s ease,background-color .15s ease}
+.secciones>*{padding:7px 12px;border-radius:var(--r);color:var(--fg-2);text-decoration:none;font-weight:450}
 .secciones [aria-current]{color:var(--fg);background:var(--hover)}
 main{min-height:0}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 13px;border-radius:var(--r);border:1px solid var(--line-2);background:var(--surface);color:var(--fg);font-weight:500;font-size:13px;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,border-color .15s ease,transform .14s var(--sale)}
-.btn:active,.redondo:active,.zoom button:active,.chips button:active{transform:scale(.97)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:0 13px;border-radius:var(--r);border:1px solid var(--line-2);background:var(--surface);color:var(--fg);font-weight:500;font-size:13px;text-decoration:none;white-space:nowrap;cursor:pointer}
 .btn:disabled{opacity:.4;cursor:default;transform:none}
 .btn.pleno,.btn.red{background:var(--pleno);border-color:var(--pleno);color:var(--en-pleno)}
 .btn.on{border-color:var(--red);color:var(--red)}
 .btn.sm{min-height:30px;padding:0 10px}
 .enlace{color:var(--fg-2);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px;font-size:13px;padding:6px 2px}
 .fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.redondo{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);background:var(--surface);flex:none;transition:background-color .15s ease,transform .14s var(--sale)}
+.redondo{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);background:var(--surface);flex:none}
 textarea{width:100%;resize:vertical;min-height:110px;background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r);padding:10px 12px;line-height:1.55;scrollbar-width:thin}
 ::placeholder{color:var(--fg-3);opacity:1}
 textarea:focus,.combo input:focus{outline:none;border-color:var(--fg-2)}
 
 .seg{display:flex;padding:3px;border:1px solid var(--line-2);border-radius:10px}
-.seg button{padding:5px 11px;border-radius:7px;color:var(--fg-2);font-size:13px;font-weight:500;transition:background-color .15s ease,color .15s ease}
+.seg button{padding:5px 11px;border-radius:7px;color:var(--fg-2);font-size:13px;font-weight:500}
 .seg button.on{background:var(--pleno);color:var(--en-pleno)}
 
 /* ---------- escena ---------- */
@@ -84,15 +83,14 @@ textarea:focus,.combo input:focus{outline:none;border-color:var(--fg-2)}
 .vistas{display:flex;padding:3px;border-radius:10px;background:var(--surface);border:1px solid var(--line-2)}
 .vistas label{position:relative;cursor:pointer}
 .vistas input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.vistas span{display:block;padding:6px 13px;border-radius:7px;color:var(--fg-2);font-weight:500;font-size:13px;transition:background-color .18s ease,color .18s ease}
+.vistas span{display:block;padding:6px 13px;border-radius:7px;color:var(--fg-2);font-weight:500;font-size:13px}
 .vistas input:checked+span{background:var(--pleno);color:var(--en-pleno)}
 .vistas input:focus-visible+span{outline:2px solid var(--fg);outline-offset:2px}
 .zoom{position:relative;justify-self:end;display:flex;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);padding:3px}
-.zoom button{width:30px;height:30px;display:grid;place-items:center;border-radius:7px;color:var(--fg-2);transition:background-color .15s ease,transform .14s var(--sale)}
-.aviso-zoom{position:absolute;right:0;bottom:calc(100% + 8px);white-space:nowrap;background:var(--pleno);color:var(--en-pleno);border-radius:var(--r);padding:6px 10px;font-size:13px;opacity:0;transform:translateY(4px);transition:opacity .18s ease,transform .18s var(--sale);pointer-events:none}
-.aviso-zoom.ver{opacity:1;transform:none}
-.recorrido{position:absolute;top:16px;right:16px;width:316px;padding:16px 18px 14px;background:var(--surface);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 18px 44px rgb(0 0 0/.36);transition:opacity .24s var(--sale),transform .24s var(--sale)}
-@starting-style{.recorrido{opacity:0;transform:translateY(-6px)}}
+.zoom button{width:30px;height:30px;display:grid;place-items:center;border-radius:7px;color:var(--fg-2)}
+.aviso-zoom{position:absolute;right:0;bottom:calc(100% + 8px);white-space:nowrap;background:var(--pleno);color:var(--en-pleno);border-radius:var(--r);padding:6px 10px;font-size:13px;opacity:0;pointer-events:none}
+.aviso-zoom.ver{opacity:1}
+.recorrido{position:absolute;top:16px;right:16px;width:316px;padding:16px 18px 14px;background:var(--surface);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 18px 44px rgb(0 0 0/.36)}
 .recorrido p{margin:0 0 14px;color:var(--fg-2)}
 .recorrido .rec-cuenta{margin:0 0 6px;color:var(--fg-3);font-size:13px}
 .recorrido h2{margin:0 0 6px;font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
@@ -101,7 +99,7 @@ textarea:focus,.combo input:focus{outline:none;border-color:var(--fg-2)}
 /* ---------- panel ---------- */
 .panel{border-left:1px solid var(--line);display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;min-width:0}
 .pestanas{display:flex;gap:2px;padding:10px 14px;border-bottom:1px solid var(--line)}
-.pestanas button{flex:1;text-align:center;padding:6px 4px;border-radius:7px;color:var(--fg-3);font-weight:500;font-size:13px;transition:background-color .15s ease,color .15s ease}
+.pestanas button{flex:1;text-align:center;padding:6px 4px;border-radius:7px;color:var(--fg-3);font-weight:500;font-size:13px}
 .pestanas [aria-selected=true]{color:var(--fg);background:var(--hover)}
 .cuerpo{overflow:auto;padding:20px 20px 32px;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;overscroll-behavior:contain}
 .panel h2{margin:0 0 6px;font-size:20px;line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
@@ -111,7 +109,7 @@ textarea:focus,.combo input:focus{outline:none;border-color:var(--fg-2)}
 .ficha{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;color:var(--fg-2)}
 .ficha span{color:var(--fg-3);margin-left:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 11px;border-radius:15px;border:1px solid var(--line-2);font-size:13px;transition:background-color .15s ease,transform .14s var(--sale)}
+.chips button{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:0 11px;border-radius:15px;border:1px solid var(--line-2);font-size:13px}
 .asocia,.notas,.pares,.encaja,.pasos{list-style:none;margin:0;padding:0}
 .asocia button{display:grid;grid-template-columns:8px minmax(0,1fr) 64px 36px;gap:10px;align-items:center;width:calc(100% + 16px);margin:0 -8px;padding:0 8px;min-height:34px;border-radius:6px;transition:background-color .15s ease}
 .asocia span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -161,8 +159,7 @@ textarea:focus,.combo input:focus{outline:none;border-color:var(--fg-2)}
 .pares li:first-child{border-top:0}
 .pares button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:32px}
 #c-red>.fila{margin-top:20px}
-#aviso{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);opacity:0;background:var(--pleno);color:var(--en-pleno);border-radius:var(--r);padding:9px 14px;font-weight:500;z-index:50;transition:opacity .25s ease,transform .3s var(--sale);pointer-events:none;max-width:calc(100vw - 32px)}
-#aviso.ver{opacity:1;transform:translate(-50%,0)}
+#aviso{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--pleno);color:var(--en-pleno);border-radius:var(--r);padding:9px 14px;font-weight:500;z-index:50;pointer-events:none;max-width:calc(100vw - 32px)}
 @media (hover:hover) and (pointer:fine){
   .btn:hover:not(.pleno,:disabled),.redondo:hover,.zoom button:hover,.chips button:hover,.areas button:hover,.asocia button:hover{background:var(--hover)}
   .btn:hover:not(.pleno,:disabled){border-color:var(--fg-3)}
