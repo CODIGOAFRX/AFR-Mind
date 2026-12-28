@@ -248,6 +248,6 @@ function guideFrame(dt){
 }
 genData();renderLayers();resetNet();drawWall();
 let last=0;
-function frame(now){if(!viva)return;const dt=Math.min(50,now-last);last=now;try{guideFrame(dt)}catch(e){console.error(e)}requestAnimationFrame(frame)}
-return{activar(){if(viva)return;viva=true;last=performance.now();requestAnimationFrame(frame)},parar(){viva=false}};
+function frame(now){if(!viva)return;const dt=last<0?16:Math.max(0,Math.min(50,now-last));last=now;try{guideFrame(dt)}catch(e){console.error(e)}requestAnimationFrame(frame)}
+return{activar(){if(viva)return;viva=true;last=-1;requestAnimationFrame(frame)},parar(){viva=false}};
 })();

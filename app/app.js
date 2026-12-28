@@ -143,14 +143,17 @@ G = window.AFRLienzo.crear(lienzo);
 lienzo.addEventListener('webglcontextlost', e => { e.preventDefault(); parado = true; }); lienzo.addEventListener('webglcontextrestored', () => location.reload());
 let parado = false, dentroVista = true, corre = false, ultimo = 0, sucio = 0, tFoto = 0, dibTej = 0, arAr = new Float32Array(48), lentos = 0, bien = 0;
 const ensucia = () => { sucio = performance.now() + 1600; };
-function despierta() { ensucia(); if (!corre && dentroVista && !document.hidden && !parado && !$('#tab-cerebro').hidden) { corre = true; ultimo = performance.now(); requestAnimationFrame(paso); } }
-new IntersectionObserver(([e]) => { dentroVista = e.isIntersecting; despierta(); }).observe(escena);
+function despierta() { ensucia(); if (!corre && dentroVista && !document.hidden && !parado && !$('#tab-cerebro').hidden) { corre = true; ultimo = -1; requestAnimationFrame(paso); } }
+new IntersectionObserver(es => { dentroVista = es[es.length - 1].isIntersecting; despierta(); }).observe(escena);   // si llegan varios avisos juntos, vale el último
 document.addEventListener('visibilitychange', despierta);
 new ResizeObserver(() => { const r = escena.getBoundingClientRect(); if (!r.width) return; ancho = r.width; alto = r.height; mide(); destino(); despierta(); }).observe(escena);
 function mide() { dpr = Math.min(devicePixelRatio || 1, chico() ? 2 : 1.75) * escalaDpr; if (G) G.medir(ancho, alto, dpr); const d = Math.min(devicePixelRatio || 1, 2); rot.width = Math.round(ancho * d); rot.height = Math.round(alto * d); rc.setTransform(d, 0, 0, d, 0, 0); }
-function paso(ahora) {
+/* La hora del fotograma (t) sólo se compara consigo misma: dentro de un marco puede ir segundos por detrás de
+   performance.now(), y un tiempo negativo dispara la cámara y deja la escena en negro. */
+function paso(t) {
+  const ahora = performance.now();
   if (!dentroVista || document.hidden || parado || $('#tab-cerebro').hidden || (RM && ahora > sucio)) { corre = false; return; }
-  const bruto = ahora - ultimo, dt = Math.min(50, bruto); ultimo = ahora; requestAnimationFrame(paso); if (!B.V || !ancho) return;
+  const bruto = ultimo < 0 ? 16 : t - ultimo, dt = clamp(bruto, 0, 50); ultimo = t; requestAnimationFrame(paso); if (!B.V || !ancho) return;
   /* Si el equipo no llega, baja la resolución del lienzo antes que perder fluidez. */
   if (bruto > 24 && bruto < 200) { if (++lentos > 40 && escalaDpr > .6) { escalaDpr *= .82; lentos = 0; mide(); } } else if (++bien > 90) { lentos = Math.max(0, lentos - 20); bien = 0; }
   if (B.sigue && B.foto < B.fotos.length - 1 && ahora - tFoto > (RM ? 0 : 75)) { tFoto = ahora; ponFoto(RM ? B.fotos.length - 1 : B.foto + 1); if (B.fin && B.foto === B.fotos.length - 1) { B.sigue = false; textoAprende(); if (B.sel >= 0) ondas(); } }
