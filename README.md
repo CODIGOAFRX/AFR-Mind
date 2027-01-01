@@ -66,3 +66,5 @@ GitHub Actions (`.github/workflows/ci.yml`) comprueba y construye en cada push y
 ---
 
 Hecho por [Pedro Gómez](https://pedrogomez.dev) · [GitHub](https://github.com/CODIGOAFRX)
+
+© 2027 Pedro Gómez
