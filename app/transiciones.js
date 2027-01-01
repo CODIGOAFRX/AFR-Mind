@@ -7,13 +7,10 @@ document.addEventListener('touchstart', () => {}, { passive: true });
 // Tabs sliding (16). Cada [data-barra] lleva una pastilla que viaja a la opción activa, también si la pantalla se ha repintado entera.
 const ACTIVA = '[aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"]), :checked, .seg .on';
 const sitios = new Map();
+// Se miran la barra y todas sus opciones: si los estilos llegan después que el guion, cambia el alto de las opciones
+// aunque la barra mida lo mismo de ancho, y la pastilla se quedaba a medias arriba.
 const medidor = new ResizeObserver(entradas => {
-  for (const { target } of entradas) {
-    if (!target.isConnected) { medidor.unobserve(target); continue; }
-    // El primer aviso llega sólo por empezar a mirar: no hay que cortar el viaje.
-    if (target.ancho !== undefined && target.ancho !== target.offsetWidth) colocar(target, false);
-    target.ancho = target.offsetWidth;
-  }
+  for (const barra of new Set(entradas.map(({ target }) => target.closest('[data-barra]')))) if (barra?.isConnected) colocar(barra, false);
 });
 function colocar(barra, animar = true) {
   let activa = barra.querySelector(ACTIVA), pastilla = barra.querySelector(':scope > .t-tabs-pill');
@@ -25,6 +22,7 @@ function colocar(barra, animar = true) {
     barra.prepend(pastilla);
     medidor.observe(barra);
   }
+  for (const opcion of barra.children) if (opcion !== pastilla) medidor.observe(opcion); // repetirlo no hace nada
   if (activa?.matches('input')) activa = activa.closest('label') ?? activa;
   const oculta = !activa || !activa.offsetWidth;
   if (pastilla.hidden !== oculta) pastilla.hidden = oculta; // escribirlo siempre despertaría al observador
@@ -33,7 +31,8 @@ function colocar(barra, animar = true) {
   const sitio = [a.left - b.left - barra.clientLeft + barra.scrollLeft, a.top - b.top - barra.clientTop + barra.scrollTop, a.width, a.height].map(n => Math.round(n * 100) / 100);
   const poner = ([x, y, ancho, alto]) => { pastilla.style.transform = `translate(${x}px, ${y}px)`; pastilla.style.width = `${ancho}px`; pastilla.style.height = `${alto}px`; };
   const antes = sitios.get(barra.dataset.barra);
-  if (!nueva && animar && String(antes) === String(sitio)) return;
+  // Si ya está o va de camino a su sitio, no se corta el viaje.
+  if (!nueva && String(antes) === String(sitio)) return;
   if (nueva || !animar) {
     pastilla.style.transition = 'none';
     poner(nueva && animar && antes ? antes : sitio);

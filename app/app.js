@@ -17,6 +17,15 @@ const nf = (n, d = 0) => n.toLocaleString('es-ES', { minimumFractionDigits: d, m
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const css = c => `rgb(${c.map(v => Math.round(v * 255)).join(' ')})`;
 const chico = () => innerWidth <= 900;
+/* Dentro del portfolio y en pantallas estrechas, el marco mide lo que su contenido: con scroll propio, el dedo se
+   quedaba atrapado dentro y el cerebro salía cortado por arriba. */
+if (EMBED) {
+  let marco = null, puesto = 0; try { marco = window.frameElement; } catch { /* otro dominio: se queda como esté */ }
+  if (marco) new ResizeObserver(() => {
+    const alto = chico() ? Math.ceil($('#app').getBoundingClientRect().height) : 0; if (Math.abs(alto - puesto) < 2) return;
+    puesto = alto; raiz.classList.toggle('entero', alto > 0); marco.style.height = alto ? `${alto}px` : ''; if (alto) scrollTo(0, 0);
+  }).observe($('#app'));
+}
 const aviso = window.AFRAviso = m => { const t = $('#aviso'); t.textContent = m; t.classList.add('ver'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('ver'), 2600); };
 
 /* ---------- aspecto ---------- */
